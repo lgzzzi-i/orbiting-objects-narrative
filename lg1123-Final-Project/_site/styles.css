@@ -1,1 +1,18 @@
 /* css styles */
+/* --midnight-violet: #160c28ff;
+--royal-gold: #efcb68ff;
+--honeydew: #e1efe6ff;
+--ash-grey: #aeb7b3ff;
+--ink-black: #000411ff; */
+
+body {
+    background-color:#000411;
+}
+
+h1, h2, h3 {
+    color: #e1efe6;
+}
+
+a {
+ color: #e1efe6;
+}

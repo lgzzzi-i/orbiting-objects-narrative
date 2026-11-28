@@ -1,5 +1,6 @@
 ---
-title: "Earth's Ring: a collection of satellites and space junk"
+title: "Earth's First Ring"
 ---
 
 
+![Data sourced from the Union of Concerned Scientists Satellite Databate (Last updated: May 1, 2023)](/space-objects/by_country.png)
