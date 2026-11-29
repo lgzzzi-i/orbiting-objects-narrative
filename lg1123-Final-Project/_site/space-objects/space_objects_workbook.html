@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>space_objects_workbook – Earth's Ring: a collection of satellites and space junk</title>
+<title>space_objects_workbook – Earth's First Ring</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -73,7 +73,7 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
-    <span class="navbar-title">Earth’s Ring: a collection of satellites and space junk</span>
+    <span class="navbar-title">Earth’s First Ring</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -81,10 +81,6 @@ ul.task-list li input[type="checkbox"] {
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link" href="../index.html"> 
-<span class="menu-text">Earth’s Ring: a collection of satellites and space junk</span></a>
-  </li>  
   <li class="nav-item">
     <a class="nav-link" href="../about.html"> 
 <span class="menu-text">About This Article</span></a>
@@ -106,6 +102,8 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#ucs-satellite-database-from-1957-2026" id="toc-ucs-satellite-database-from-1957-2026" class="nav-link active" data-scroll-target="#ucs-satellite-database-from-1957-2026">UCS-Satellite Database from 1957-2026</a></li>
+  <li><a href="#satcat-data-1957-2026-short-list" id="toc-satcat-data-1957-2026-short-list" class="nav-link" data-scroll-target="#satcat-data-1957-2026-short-list">Satcat data (1957-2026) short list</a></li>
+  <li><a href="#satcat-1957-2026-extended" id="toc-satcat-1957-2026-extended" class="nav-link" data-scroll-target="#satcat-1957-2026-extended">Satcat 1957-2026 extended</a></li>
   </ul>
 </nav>
     </div>
@@ -629,6 +627,311 @@ Name: count, Length: 76, dtype: int64</code></pre>
 <figure class="figure">
 <p><img src="space_objects_workbook_files/figure-html/cell-13-output-1.png" class="img-fluid figure-img"></p>
 </figure>
+</div>
+</div>
+</div>
+</section>
+<section id="satcat-data-1957-2026-short-list" class="level1">
+<h1>Satcat data (1957-2026) short list</h1>
+<p>goal with this data is to get 2023-2026</p>
+<div id="8bc53c15" class="cell" data-execution_count="157">
+<div class="cell-output cell-output-stderr">
+<pre><code>/var/folders/v1/hryn5p353mzgt1vxf4q_fckh0000gn/T/ipykernel_70281/350521629.py:1: DtypeWarning: Columns (0: Satcat, 1: Perigee, 2: Apogee, 3: Inc) have mixed types. Specify dtype option on import or set low_memory=False.
+  satcat = pd.read_csv("satcat.tsv", sep="\t")</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="157">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">#JCAT</th>
+<th data-quarto-table-cell-role="th">Satcat</th>
+<th data-quarto-table-cell-role="th">Launch_Tag</th>
+<th data-quarto-table-cell-role="th">Piece</th>
+<th data-quarto-table-cell-role="th">Type</th>
+<th data-quarto-table-cell-role="th">Name</th>
+<th data-quarto-table-cell-role="th">PLName</th>
+<th data-quarto-table-cell-role="th">LDate</th>
+<th data-quarto-table-cell-role="th">Parent</th>
+<th data-quarto-table-cell-role="th">SDate</th>
+<th data-quarto-table-cell-role="th">...</th>
+<th data-quarto-table-cell-role="th">ODate</th>
+<th data-quarto-table-cell-role="th">Perigee</th>
+<th data-quarto-table-cell-role="th">PF</th>
+<th data-quarto-table-cell-role="th">Apogee</th>
+<th data-quarto-table-cell-role="th">AF</th>
+<th data-quarto-table-cell-role="th">Inc</th>
+<th data-quarto-table-cell-role="th">IF</th>
+<th data-quarto-table-cell-role="th">OpOrbit</th>
+<th data-quarto-table-cell-role="th">OQUAL</th>
+<th data-quarto-table-cell-role="th">AltNames</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">1</th>
+<td>S00001</td>
+<td>1.0</td>
+<td>1957 ALP</td>
+<td>1957 ALP 1</td>
+<td>R2</td>
+<td>8K71PS No. M1-10 Stage 2</td>
+<td>8K71A M1-10 (M1-1PS)</td>
+<td>1957 Oct&nbsp;&nbsp;4</td>
+<td>-</td>
+<td>1957 Oct&nbsp;&nbsp;4 1933</td>
+<td>...</td>
+<td>1957 Oct&nbsp;&nbsp;4</td>
+<td>214.0</td>
+<td></td>
+<td>938</td>
+<td></td>
+<td>65.1</td>
+<td></td>
+<td>LLEO/I</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2</th>
+<td>S00002</td>
+<td>2.0</td>
+<td>1957 ALP</td>
+<td>1957 ALP 2</td>
+<td>P</td>
+<td>1-y ISZ</td>
+<td>PS-1</td>
+<td>1957 Oct&nbsp;&nbsp;4</td>
+<td>S00001</td>
+<td>1957 Oct&nbsp;&nbsp;4 1933</td>
+<td>...</td>
+<td>1957 Oct&nbsp;&nbsp;4</td>
+<td>214.0</td>
+<td></td>
+<td>938</td>
+<td></td>
+<td>65.1</td>
+<td></td>
+<td>LLEO/I</td>
+<td>-</td>
+<td>:RE,:RC</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">3</th>
+<td>S00003</td>
+<td>3.0</td>
+<td>1957 BET</td>
+<td>1957 BET 1</td>
+<td>P A</td>
+<td>2-y ISZ</td>
+<td>PS-2</td>
+<td>1957 Nov&nbsp;&nbsp;3</td>
+<td>A00002</td>
+<td>1957 Nov&nbsp;&nbsp;3 0235</td>
+<td>...</td>
+<td>1957 Nov&nbsp;&nbsp;3</td>
+<td>211.0</td>
+<td></td>
+<td>1659</td>
+<td></td>
+<td>65.33</td>
+<td></td>
+<td>LEO/I</td>
+<td>-</td>
+<td>:RE,:RC</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">4</th>
+<td>S00004</td>
+<td>4.0</td>
+<td>1958 ALP</td>
+<td>1958 ALP</td>
+<td>P A</td>
+<td>Explorer I</td>
+<td>Explorer 1</td>
+<td>1958 Feb&nbsp;&nbsp;1</td>
+<td>A00004</td>
+<td>1958 Feb&nbsp;&nbsp;1 0355</td>
+<td>...</td>
+<td>1958 Feb&nbsp;&nbsp;1</td>
+<td>359.0</td>
+<td></td>
+<td>2542</td>
+<td></td>
+<td>33.18</td>
+<td></td>
+<td>LEO/I</td>
+<td>-</td>
+<td>:UA,:UB,DEAL I:IA</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">5</th>
+<td>S00005</td>
+<td>5.0</td>
+<td>1958 BET</td>
+<td>1958 BET 2</td>
+<td>P</td>
+<td>Vanguard I</td>
+<td>Vanguard Test Satellite H</td>
+<td>1958 Mar 17</td>
+<td>S00016</td>
+<td>1958 Mar 17 1224</td>
+<td>...</td>
+<td>1959 May 23</td>
+<td>657.0</td>
+<td></td>
+<td>3935</td>
+<td></td>
+<td>34.25</td>
+<td></td>
+<td>MEO</td>
+<td>-</td>
+<td>:UA,:VA</td>
+</tr>
+</tbody>
+</table>
+
+<p>5 rows × 42 columns</p>
+</div>
+</div>
+</div>
+<div id="7941deb1" class="cell" data-execution_count="152">
+<div class="cell-output cell-output-display" data-execution_count="152">
+<pre><code>(69999, 42)</code></pre>
+</div>
+</div>
+<div id="aa88fb8e" class="cell" data-execution_count="153">
+<div class="cell-output cell-output-stdout">
+<pre><code>&lt;class 'pandas.DataFrame'&gt;
+RangeIndex: 69999 entries, 1 to 69999
+Data columns (total 42 columns):
+ #   Column        Non-Null Count  Dtype  
+---  ------        --------------  -----  
+ 0   #JCAT         69999 non-null  str    
+ 1   Satcat        69999 non-null  object 
+ 2   Launch_Tag    69999 non-null  str    
+ 3   Piece         69999 non-null  str    
+ 4   Type          69999 non-null  str    
+ 5   Name          69999 non-null  str    
+ 6   PLName        69999 non-null  str    
+ 7   LDate         69999 non-null  str    
+ 8   Parent        69999 non-null  str    
+ 9   SDate         69999 non-null  str    
+ 10  Primary       69999 non-null  str    
+ 11  DDate         69999 non-null  str    
+ 12  Status        69999 non-null  str    
+ 13  Dest          69999 non-null  str    
+ 14  Owner         69999 non-null  str    
+ 15  State         69999 non-null  str    
+ 16  Manufacturer  69999 non-null  str    
+ 17  Bus           69999 non-null  str    
+ 18  Motor         69999 non-null  str    
+ 19  Mass          69999 non-null  float64
+ 20  MassFlag      69999 non-null  str    
+ 21  DryMass       69999 non-null  float64
+ 22  DryFlag       69999 non-null  str    
+ 23  TotMass       69999 non-null  float64
+ 24  TotFlag       69999 non-null  str    
+ 25  Length        69999 non-null  float64
+ 26  LFlag         69999 non-null  str    
+ 27  Diameter      69999 non-null  float64
+ 28  DFlag         69999 non-null  str    
+ 29  Span          69999 non-null  float64
+ 30  SpanFlag      69999 non-null  str    
+ 31  Shape         69999 non-null  str    
+ 32  ODate         69999 non-null  str    
+ 33  Perigee       69999 non-null  object 
+ 34  PF            69999 non-null  str    
+ 35  Apogee        69999 non-null  object 
+ 36  AF            69999 non-null  str    
+ 37  Inc           69999 non-null  object 
+ 38  IF            69999 non-null  str    
+ 39  OpOrbit       69999 non-null  str    
+ 40  OQUAL         69999 non-null  str    
+ 41  AltNames      69999 non-null  str    
+dtypes: float64(6), object(4), str(32)
+memory usage: 22.4+ MB</code></pre>
+</div>
+</div>
+<div id="4d660aa7" class="cell" data-execution_count="161">
+<div class="cell-output cell-output-display" data-execution_count="161">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Type</th>
+<th data-quarto-table-cell-role="th">Name</th>
+<th data-quarto-table-cell-role="th">LDate</th>
+<th data-quarto-table-cell-role="th">Owner</th>
+<th data-quarto-table-cell-role="th">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">1</th>
+<td>R2</td>
+<td>8K71PS No. M1-10 Stage 2</td>
+<td>1957 Oct&nbsp;&nbsp;4</td>
+<td>OKB1</td>
+<td>R</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2</th>
+<td>P</td>
+<td>1-y ISZ</td>
+<td>1957 Oct&nbsp;&nbsp;4</td>
+<td>OKB1</td>
+<td>R</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">3</th>
+<td>P A</td>
+<td>2-y ISZ</td>
+<td>1957 Nov&nbsp;&nbsp;3</td>
+<td>OKB1</td>
+<td>AR</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">4</th>
+<td>P A</td>
+<td>Explorer I</td>
+<td>1958 Feb&nbsp;&nbsp;1</td>
+<td>ABMA/JPLA</td>
+<td>AR</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">5</th>
+<td>P</td>
+<td>Vanguard I</td>
+<td>1958 Mar 17</td>
+<td>NRL</td>
+<td>O</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="satcat-1957-2026-extended" class="level1">
+<h1>Satcat 1957-2026 extended</h1>
+<div id="0c851e91" class="cell" data-execution_count="163">
+<div class="cell-output cell-output-error">
+<div class="ansi-escaped-output">
+<pre><span class="ansi-red-fg">---------------------------------------------------------------------------</span>
+<span class="ansi-red-fg">ModuleNotFoundError</span>                       Traceback (most recent call last)
+<span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[163]</span><span class="ansi-green-fg">, line 1</span>
+<span class="ansi-green-fg">----&gt; </span><span class="ansi-green-fg">1</span> <span style="font-weight:bold;color:rgb(0,135,0)">import</span> streamlit <span style="font-weight:bold;color:rgb(0,135,0)">as</span> st
+<span class="ansi-green-fg">      2</span> st.title(<span class="ansi-yellow-fg">'Object Orbit Levels'</span>)
+
+<span class="ansi-red-fg">ModuleNotFoundError</span>: No module named 'streamlit'</pre>
 </div>
 </div>
 </div>
