@@ -3,4 +3,68 @@ title: "Earth's First Ring"
 ---
 
 
-![Data sourced from the Union of Concerned Scientists Satellite Databate (Last updated: May 1, 2023)](/space-objects/by_country.png)
+
+```{python}
+#| echo: false
+
+import plotly.express as px
+import pandas as pd
+import plotly.io as pio
+
+pio.renderers.default = "plotly_mimetype+notebook_connected"
+
+yearlyLaunches = pd.read_csv("space-objects/yearly-number-of-objects-launched-into-outer-space.csv")
+
+country_palette = ["#669900","#c879ff", "#ccee66", "#006699", "#3399cc", "#990066", "#cc3399", "#ff6600", "#ff9900", "#ffcc00"]
+
+yearlyLaunches["Annual"] = yearlyLaunches["Annual number of objects launched into outer space"]
+
+yearlyLaunches = yearlyLaunches[yearlyLaunches["Code"].notna() & (yearlyLaunches["Code"] != "OWID_WRL")]
+
+wide = yearlyLaunches.pivot(index="Year", columns="Entity", values="Annual")
+wide = wide.fillna(0)
+wide = wide.cumsum()
+long = wide.reset_index().melt(id_vars="Year", var_name="Entity", value_name="Annual")
+long = long.sort_values("Year")
+yearlyLaunches = long
+
+top_10_launchers = yearlyLaunches.groupby("Entity")["Annual"].sum()
+top_10_launchers = top_10_launchers.sort_values(ascending=False).head(10)
+
+top_10_list = top_10_launchers.index.tolist()
+top_10_list
+
+yearlyLaunches_10 = yearlyLaunches[yearlyLaunches["Entity"].isin(top_10_list)]
+
+fig2 = px.bar(yearlyLaunches_10, 
+            y="Entity", x="Annual",
+            animation_frame="Year", 
+            animation_group="Entity", 
+            hover_name="Entity",
+            color="Entity", 
+            color_discrete_sequence=country_palette, 
+            range_x=(1, yearlyLaunches_10["Annual"].max()+100),
+            height = 400,
+            width = 800,
+            labels={"Entity" : "Who's Launching", "Annual" : "Cumulative of Satellites Launched"},
+            log_x=True
+            )
+
+fig2.update_layout(
+    title = dict(text="<b>Number of Satellites Launched by Country, 1957-2025</b>",
+               x=0.15, font=dict(size=17)),
+    font = dict(family="Roboto, sans-serif", color = "#e1efe6"),
+    showlegend=False,
+    paper_bgcolor = "#000411",
+    plot_bgcolor="#000411",
+    yaxis={"categoryorder" : "total ascending"}
+    )
+
+for frame in fig2.frames:
+    frame.layout.yaxis = {"categoryorder" : "total ascending"}
+
+fig2.update_yaxes(showgrid = True, gridcolor = "#aeb7b3", showline=False)
+
+
+fig2.show()
+```

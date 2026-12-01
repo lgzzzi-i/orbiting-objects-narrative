@@ -104,6 +104,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#ucs-satellite-database-from-1957-2026" id="toc-ucs-satellite-database-from-1957-2026" class="nav-link active" data-scroll-target="#ucs-satellite-database-from-1957-2026">UCS-Satellite Database from 1957-2026</a></li>
   <li><a href="#satcat-data-1957-2026-short-list" id="toc-satcat-data-1957-2026-short-list" class="nav-link" data-scroll-target="#satcat-data-1957-2026-short-list">Satcat data (1957-2026) short list</a></li>
   <li><a href="#satcat-1957-2026-extended" id="toc-satcat-1957-2026-extended" class="nav-link" data-scroll-target="#satcat-1957-2026-extended">Satcat 1957-2026 extended</a></li>
+  <li><a href="#yearly-by-country" id="toc-yearly-by-country" class="nav-link" data-scroll-target="#yearly-by-country">Yearly By Country!</a></li>
   </ul>
 </nav>
     </div>
@@ -115,8 +116,8 @@ ul.task-list li input[type="checkbox"] {
 
 <p>Citing</p>
 <p>United Nations Office for Outer Space Affairs (2026) – with major processing by Our World in Data</p>
-<div id="550070e8" class="cell" data-execution_count="4">
-<div class="cell-output cell-output-display" data-execution_count="4">
+<div id="550070e8" class="cell" data-execution_count="3">
+<div class="cell-output cell-output-display" data-execution_count="3">
 <div>
 
 
@@ -279,8 +280,8 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <section id="ucs-satellite-database-from-1957-2026" class="level2">
 <h2 class="anchored" data-anchor-id="ucs-satellite-database-from-1957-2026">UCS-Satellite Database from 1957-2026</h2>
-<div id="12793b84" class="cell" data-execution_count="5">
-<div class="cell-output cell-output-display" data-execution_count="5">
+<div id="12793b84" class="cell" data-execution_count="4">
+<div class="cell-output cell-output-display" data-execution_count="4">
 <div>
 
 
@@ -559,25 +560,25 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 </div>
-<div id="bea41e89" class="cell" data-execution_count="19">
-<div class="cell-output cell-output-display" data-execution_count="19">
+<div id="bea41e89" class="cell" data-execution_count="7">
+<div class="cell-output cell-output-display" data-execution_count="7">
 <pre><code>Country of Operator/Owner
-USA               5184
-United Kingdom     656
-China              623
-Russia             182
-Multinational      128
+USA               5165
+United Kingdom     651
+China              618
+Russia             181
+Multinational      170
                   ... 
+Sudan                1
 Kenya                1
 Iraq                 1
 Bolivia              1
 Estonia              1
-Turkmenistan         1
-Name: count, Length: 76, dtype: int64</code></pre>
+Name: count, Length: 75, dtype: int64</code></pre>
 </div>
 </div>
-<div id="d4065c41" class="cell" data-execution_count="20">
-<div class="cell-output cell-output-display" data-execution_count="20">
+<div id="d4065c41" class="cell" data-execution_count="8">
+<div class="cell-output cell-output-display" data-execution_count="8">
 <div>
 
 
@@ -593,27 +594,27 @@ Name: count, Length: 76, dtype: int64</code></pre>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">0</th>
 <td>USA</td>
-<td>5184</td>
+<td>5165</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">1</th>
 <td>United Kingdom</td>
-<td>656</td>
+<td>651</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">2</th>
 <td>China</td>
-<td>623</td>
+<td>618</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">3</th>
 <td>Russia</td>
-<td>182</td>
+<td>181</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">4</th>
 <td>Multinational</td>
-<td>128</td>
+<td>170</td>
 </tr>
 </tbody>
 </table>
@@ -621,11 +622,17 @@ Name: count, Length: 76, dtype: int64</code></pre>
 </div>
 </div>
 </div>
-<div id="ab11d47f" class="cell" data-execution_count="131">
+<div id="ab11d47f" class="cell" data-execution_count="55">
+<div class="cell-output cell-output-stderr">
+<pre><code>findfont: Failed to find font weight normal, now using 700.
+/var/folders/v1/hryn5p353mzgt1vxf4q_fckh0000gn/T/ipykernel_6475/205013967.py:3: UserWarning: The palette list has more values (10) than needed (6), which may not be intended.
+  sns.barplot(data=top_6, x="Satellites", y="Country", ax=ax, hue="Country", palette=country_palette, width=0.5, edgecolor="none")
+findfont: Failed to find font weight normal, now using 700.</code></pre>
+</div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="space_objects_workbook_files/figure-html/cell-13-output-1.png" class="img-fluid figure-img"></p>
+<p><img src="space_objects_workbook_files/figure-html/cell-13-output-2.png" class="img-fluid figure-img"></p>
 </figure>
 </div>
 </div>
@@ -634,12 +641,12 @@ Name: count, Length: 76, dtype: int64</code></pre>
 <section id="satcat-data-1957-2026-short-list" class="level1">
 <h1>Satcat data (1957-2026) short list</h1>
 <p>goal with this data is to get 2023-2026</p>
-<div id="8bc53c15" class="cell" data-execution_count="157">
+<div id="8bc53c15" class="cell" data-execution_count="13">
 <div class="cell-output cell-output-stderr">
-<pre><code>/var/folders/v1/hryn5p353mzgt1vxf4q_fckh0000gn/T/ipykernel_70281/350521629.py:1: DtypeWarning: Columns (0: Satcat, 1: Perigee, 2: Apogee, 3: Inc) have mixed types. Specify dtype option on import or set low_memory=False.
+<pre><code>/var/folders/v1/hryn5p353mzgt1vxf4q_fckh0000gn/T/ipykernel_6475/350521629.py:1: DtypeWarning: Columns (0: Satcat, 1: Perigee, 2: Apogee, 3: Inc) have mixed types. Specify dtype option on import or set low_memory=False.
   satcat = pd.read_csv("satcat.tsv", sep="\t")</code></pre>
 </div>
-<div class="cell-output cell-output-display" data-execution_count="157">
+<div class="cell-output cell-output-display" data-execution_count="13">
 <div>
 
 
@@ -798,12 +805,12 @@ Name: count, Length: 76, dtype: int64</code></pre>
 </div>
 </div>
 </div>
-<div id="7941deb1" class="cell" data-execution_count="152">
-<div class="cell-output cell-output-display" data-execution_count="152">
+<div id="7941deb1" class="cell" data-execution_count="14">
+<div class="cell-output cell-output-display" data-execution_count="14">
 <pre><code>(69999, 42)</code></pre>
 </div>
 </div>
-<div id="aa88fb8e" class="cell" data-execution_count="153">
+<div id="aa88fb8e" class="cell" data-execution_count="15">
 <div class="cell-output cell-output-stdout">
 <pre><code>&lt;class 'pandas.DataFrame'&gt;
 RangeIndex: 69999 entries, 1 to 69999
@@ -853,11 +860,11 @@ Data columns (total 42 columns):
  40  OQUAL         69999 non-null  str    
  41  AltNames      69999 non-null  str    
 dtypes: float64(6), object(4), str(32)
-memory usage: 22.4+ MB</code></pre>
+memory usage: 33.3+ MB</code></pre>
 </div>
 </div>
-<div id="4d660aa7" class="cell" data-execution_count="161">
-<div class="cell-output cell-output-display" data-execution_count="161">
+<div id="4d660aa7" class="cell" data-execution_count="16">
+<div class="cell-output cell-output-display" data-execution_count="16">
 <div>
 
 
@@ -922,17 +929,416 @@ memory usage: 22.4+ MB</code></pre>
 </section>
 <section id="satcat-1957-2026-extended" class="level1">
 <h1>Satcat 1957-2026 extended</h1>
-<div id="0c851e91" class="cell" data-execution_count="163">
-<div class="cell-output cell-output-error">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-red-fg">---------------------------------------------------------------------------</span>
-<span class="ansi-red-fg">ModuleNotFoundError</span>                       Traceback (most recent call last)
-<span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[163]</span><span class="ansi-green-fg">, line 1</span>
-<span class="ansi-green-fg">----&gt; </span><span class="ansi-green-fg">1</span> <span style="font-weight:bold;color:rgb(0,135,0)">import</span> streamlit <span style="font-weight:bold;color:rgb(0,135,0)">as</span> st
-<span class="ansi-green-fg">      2</span> st.title(<span class="ansi-yellow-fg">'Object Orbit Levels'</span>)
-
-<span class="ansi-red-fg">ModuleNotFoundError</span>: No module named 'streamlit'</pre>
+<div id="f74ba476" class="cell" data-execution_count="17">
+<div class="cell-output cell-output-display">
+<pre><code>Unable to display output for mime type(s): application/vnd.plotly.v1+json</code></pre>
 </div>
+</div>
+<div id="84d59801" class="cell" data-execution_count="19">
+<div class="cell-output cell-output-display" data-execution_count="19">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">#JCAT</th>
+<th data-quarto-table-cell-role="th">Satcat</th>
+<th data-quarto-table-cell-role="th">Launch_Tag</th>
+<th data-quarto-table-cell-role="th">Piece</th>
+<th data-quarto-table-cell-role="th">Type</th>
+<th data-quarto-table-cell-role="th">Name</th>
+<th data-quarto-table-cell-role="th">PLName</th>
+<th data-quarto-table-cell-role="th">LDate</th>
+<th data-quarto-table-cell-role="th">Parent</th>
+<th data-quarto-table-cell-role="th">SDate</th>
+<th data-quarto-table-cell-role="th">...</th>
+<th data-quarto-table-cell-role="th">ODate</th>
+<th data-quarto-table-cell-role="th">Perigee</th>
+<th data-quarto-table-cell-role="th">PF</th>
+<th data-quarto-table-cell-role="th">Apogee</th>
+<th data-quarto-table-cell-role="th">AF</th>
+<th data-quarto-table-cell-role="th">Inc</th>
+<th data-quarto-table-cell-role="th">IF</th>
+<th data-quarto-table-cell-role="th">OpOrbit</th>
+<th data-quarto-table-cell-role="th">OQUAL</th>
+<th data-quarto-table-cell-role="th">AltNames</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">1</th>
+<td>S100000</td>
+<td>100000</td>
+<td>2026-067</td>
+<td>2026-067CY</td>
+<td>P</td>
+<td>Saramago</td>
+<td>Lusiada-3</td>
+<td>2026 Mar 30</td>
+<td>S68435</td>
+<td>2026 Jul</td>
+<td>...</td>
+<td>2026 Jul 14</td>
+<td>500.0</td>
+<td></td>
+<td>508.0</td>
+<td></td>
+<td>97.46</td>
+<td></td>
+<td>LLEO/S</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2</th>
+<td>S100001</td>
+<td>100001</td>
+<td>2026-160</td>
+<td>2026-160A</td>
+<td>P&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;O&nbsp;&nbsp;M</td>
+<td>Starlink 38128</td>
+<td>Starlink Group 15-14-01</td>
+<td>2026 Jul 14</td>
+<td>A11922</td>
+<td>2026 Jul 14 0230:21</td>
+<td>...</td>
+<td>2026 Jul 14</td>
+<td>249.0</td>
+<td></td>
+<td>262.0</td>
+<td></td>
+<td>70.00</td>
+<td></td>
+<td>LLEO/I</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">3</th>
+<td>S100002</td>
+<td>100002</td>
+<td>2026-160</td>
+<td>2026-160B</td>
+<td>P&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;O&nbsp;&nbsp;M</td>
+<td>Starlink 37711</td>
+<td>Starlink Group 15-14-02</td>
+<td>2026 Jul 14</td>
+<td>A11922</td>
+<td>2026 Jul 14 0230:21</td>
+<td>...</td>
+<td>2026 Jul 14</td>
+<td>249.0</td>
+<td></td>
+<td>262.0</td>
+<td></td>
+<td>70.00</td>
+<td></td>
+<td>LLEO/I</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">4</th>
+<td>S100003</td>
+<td>100003</td>
+<td>2026-160</td>
+<td>2026-160C</td>
+<td>P&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;O&nbsp;&nbsp;M</td>
+<td>Starlink 38123</td>
+<td>Starlink Group 15-14-03</td>
+<td>2026 Jul 14</td>
+<td>A11922</td>
+<td>2026 Jul 14 0230:21</td>
+<td>...</td>
+<td>2026 Jul 15</td>
+<td>248.0</td>
+<td></td>
+<td>261.0</td>
+<td></td>
+<td>70.00</td>
+<td></td>
+<td>LLEO/I</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">5</th>
+<td>S100004</td>
+<td>100004</td>
+<td>2026-160</td>
+<td>2026-160D</td>
+<td>P&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;O&nbsp;&nbsp;M</td>
+<td>Starlink 38107</td>
+<td>Starlink Group 15-14-04</td>
+<td>2026 Jul 14</td>
+<td>A11922</td>
+<td>2026 Jul 14 0230:21</td>
+<td>...</td>
+<td>2026 Jul 14</td>
+<td>248.0</td>
+<td></td>
+<td>261.0</td>
+<td></td>
+<td>70.00</td>
+<td></td>
+<td>LLEO/I</td>
+<td>-</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+
+<p>5 rows × 42 columns</p>
+</div>
+</div>
+</div>
+<div id="58c443ac" class="cell" data-execution_count="20">
+<div class="cell-output cell-output-stdout">
+<pre><code>&lt;class 'pandas.DataFrame'&gt;
+RangeIndex: 1522 entries, 1 to 1522
+Data columns (total 42 columns):
+ #   Column        Non-Null Count  Dtype  
+---  ------        --------------  -----  
+ 0   #JCAT         1522 non-null   str    
+ 1   Satcat        1522 non-null   str    
+ 2   Launch_Tag    1522 non-null   str    
+ 3   Piece         1522 non-null   str    
+ 4   Type          1522 non-null   str    
+ 5   Name          1522 non-null   str    
+ 6   PLName        1522 non-null   str    
+ 7   LDate         1522 non-null   str    
+ 8   Parent        1522 non-null   str    
+ 9   SDate         1522 non-null   str    
+ 10  Primary       1522 non-null   str    
+ 11  DDate         1522 non-null   str    
+ 12  Status        1522 non-null   str    
+ 13  Dest          1522 non-null   str    
+ 14  Owner         1522 non-null   str    
+ 15  State         1522 non-null   str    
+ 16  Manufacturer  1522 non-null   str    
+ 17  Bus           1522 non-null   str    
+ 18  Motor         1522 non-null   str    
+ 19  Mass          1522 non-null   float64
+ 20  MassFlag      1522 non-null   str    
+ 21  DryMass       1522 non-null   float64
+ 22  DryFlag       1522 non-null   str    
+ 23  TotMass       1522 non-null   float64
+ 24  TotFlag       1522 non-null   str    
+ 25  Length        1522 non-null   float64
+ 26  LFlag         1522 non-null   str    
+ 27  Diameter      1522 non-null   float64
+ 28  DFlag         1522 non-null   str    
+ 29  Span          1522 non-null   float64
+ 30  SpanFlag      1522 non-null   str    
+ 31  Shape         1522 non-null   str    
+ 32  ODate         1522 non-null   str    
+ 33  Perigee       1522 non-null   float64
+ 34  PF            1522 non-null   str    
+ 35  Apogee        1522 non-null   float64
+ 36  AF            1522 non-null   str    
+ 37  Inc           1522 non-null   float64
+ 38  IF            1522 non-null   str    
+ 39  OpOrbit       1522 non-null   str    
+ 40  OQUAL         1522 non-null   str    
+ 41  AltNames      1522 non-null   str    
+dtypes: float64(9), str(33)
+memory usage: 763.4 KB</code></pre>
+</div>
+</div>
+<div id="719a0566" class="cell" data-execution_count="21">
+<div class="cell-output cell-output-stdout">
+<pre><code>2026</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="21">
+<pre><code>'1981'</code></pre>
+</div>
+</div>
+<div id="75014c29" class="cell" data-execution_count="23">
+<div class="cell-output cell-output-display" data-execution_count="23">
+<pre><code>1                                LusoSpace
+2                         SpaceX (Seattle)
+3                         SpaceX (Seattle)
+4                         SpaceX (Seattle)
+5                         SpaceX (Seattle)
+                       ...                
+1518                      Synspective Inc.
+1519                       Rocket Lab Ltd.
+1520                       Rocket Lab Ltd.
+1521    Zhongguo Weixing Wangluo Jituan YG
+1522                    Guojia Hangtian Ju
+Name: Operator, Length: 1493, dtype: str</code></pre>
+</div>
+</div>
+<div id="923234de" class="cell" data-execution_count="24">
+<div class="cell-output cell-output-display" data-execution_count="24">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Operator</th>
+<th data-quarto-table-cell-role="th">Satellites</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>SpaceX (Seattle)</td>
+<td>606</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>US Space Force Space Systems Command</td>
+<td>189</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>Zhongguo Weixing Wangluo Jituan YG</td>
+<td>152</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>Space Development Agency</td>
+<td>42</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>Shanghai Yuanxin Weixing Keji YG</td>
+<td>36</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">5</th>
+<td>Kuiper Systems LLC</td>
+<td>36</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">6</th>
+<td>National Reconnaissance Office</td>
+<td>35</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">7</th>
+<td>Rocket Lab Ltd.</td>
+<td>20</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">8</th>
+<td>Planet Labs, Inc. (Planet)</td>
+<td>20</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">9</th>
+<td>OOO 'Byuro 1440'</td>
+<td>16</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">10</th>
+<td>Guojia Hangtian Ju</td>
+<td>16</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">11</th>
+<td>Zhongguo hangtian keji jituangongsi</td>
+<td>14</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">12</th>
+<td>Globalstar Inc.</td>
+<td>8</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">13</th>
+<td>Chengdu Guoxing Yuhang keji YG</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">14</th>
+<td>Meishan Huantian Zhihui Keji YG</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">15</th>
+<td>Zhongguo kongjian jishu yanjiu yuan</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">16</th>
+<td>Hanguk gwahag gisul-won</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">17</th>
+<td>Xona Space Systems</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">18</th>
+<td>HawkEye 360 Inc.</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">19</th>
+<td>OOO Spetsial'niy Texknologicheskiy Tsentr (STTs)</td>
+<td>6</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="c7de56d2" class="cell" data-execution_count="25">
+<div class="cell-output cell-output-display" data-execution_count="25">
+<pre><code>&lt;bound method DataFrame.info of                                               Operator  Satellites
+0                                     SpaceX (Seattle)         606
+1                 US Space Force Space Systems Command         189
+2                   Zhongguo Weixing Wangluo Jituan YG         152
+3                             Space Development Agency          42
+4                     Shanghai Yuanxin Weixing Keji YG          36
+..                                                 ...         ...
+136                                             MT Lab           1
+137  OOO Sputnikovie Innovatsionnie Kosmicheskie Si...           1
+138                           TsNII Khimii i Mekhaniki           1
+139      zhongguo zairen hangtian gongcheng bangonghsi           1
+140           Zhongguo yunzaihuojian jishu yanjiu yuan           1
+
+[141 rows x 2 columns]&gt;</code></pre>
+</div>
+</div>
+<div id="17460785" class="cell" data-execution_count="28">
+<div class="cell-output cell-output-display">
+<pre><code>Unable to display output for mime type(s): application/vnd.plotly.v1+json</code></pre>
+</div>
+</div>
+</section>
+<section id="yearly-by-country" class="level1">
+<h1>Yearly By Country!</h1>
+<div id="5eb9d63e" class="cell" data-execution_count="30">
+<div class="cell-output cell-output-stdout">
+<pre><code>This data set containts 116 unique values</code></pre>
+</div>
+</div>
+<div id="ae95229f" class="cell" data-execution_count="85">
+<div class="cell-output cell-output-display" data-execution_count="85">
+<pre><code>['Russia',
+ 'United States',
+ 'China',
+ 'Japan',
+ 'United Kingdom',
+ 'France',
+ 'Germany',
+ 'India',
+ 'Canada',
+ 'Italy']</code></pre>
+</div>
+</div>
+<div id="4c64accd" class="cell">
+<div class="cell-output cell-output-display">
+<pre><code>Unable to display output for mime type(s): application/vnd.plotly.v1+json</code></pre>
 </div>
 </div>
 
