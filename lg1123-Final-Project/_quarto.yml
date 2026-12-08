@@ -1,5 +1,7 @@
 project:
   type: website
+  resources:
+    - orbit_simulation/
 
 website:
   title: "Earth's First Ring"
@@ -7,6 +9,8 @@ website:
     left:
       - href: about.qmd
         text: About This Article
+    background: '#14161B'
+    foreground: '#E6EAF5'
 
   search: false
 

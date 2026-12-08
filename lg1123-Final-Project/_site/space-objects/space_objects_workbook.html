@@ -41,7 +41,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-445b8638c3d06994fee0907d791121c4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-f7f09f93a1fa6c75e9b878969b75018c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -101,10 +101,19 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#ucs-satellite-database-from-1957-2026" id="toc-ucs-satellite-database-from-1957-2026" class="nav-link active" data-scroll-target="#ucs-satellite-database-from-1957-2026">UCS-Satellite Database from 1957-2026</a></li>
+  <li><a href="#setting-up-notebook-and-matplotlib-params" id="toc-setting-up-notebook-and-matplotlib-params" class="nav-link active" data-scroll-target="#setting-up-notebook-and-matplotlib-params">Setting Up Notebook and Matplotlib Params</a></li>
+  <li><a href="#experimentation-with-first-data-set" id="toc-experimentation-with-first-data-set" class="nav-link" data-scroll-target="#experimentation-with-first-data-set">Experimentation with first data set</a>
+  <ul class="collapse">
+  <li><a href="#ucs-satellite-database-from-1957-2026" id="toc-ucs-satellite-database-from-1957-2026" class="nav-link" data-scroll-target="#ucs-satellite-database-from-1957-2026">UCS-Satellite Database from 1957-2026</a></li>
+  </ul></li>
   <li><a href="#satcat-data-1957-2026-short-list" id="toc-satcat-data-1957-2026-short-list" class="nav-link" data-scroll-target="#satcat-data-1957-2026-short-list">Satcat data (1957-2026) short list</a></li>
   <li><a href="#satcat-1957-2026-extended" id="toc-satcat-1957-2026-extended" class="nav-link" data-scroll-target="#satcat-1957-2026-extended">Satcat 1957-2026 extended</a></li>
-  <li><a href="#yearly-by-country" id="toc-yearly-by-country" class="nav-link" data-scroll-target="#yearly-by-country">Yearly By Country!</a></li>
+  <li><a href="#yearly-by-country" id="toc-yearly-by-country" class="nav-link" data-scroll-target="#yearly-by-country">Yearly By Country</a></li>
+  <li><a href="#fetching-current-objects-in-orbit-data" id="toc-fetching-current-objects-in-orbit-data" class="nav-link" data-scroll-target="#fetching-current-objects-in-orbit-data">Fetching current objects in orbit data</a></li>
+  <li><a href="#attempt-to-make-3d-visualzation" id="toc-attempt-to-make-3d-visualzation" class="nav-link" data-scroll-target="#attempt-to-make-3d-visualzation">Attempt to make 3D visualzation</a></li>
+  <li><a href="#number-of-each-type-over-time" id="toc-number-of-each-type-over-time" class="nav-link" data-scroll-target="#number-of-each-type-over-time">Number of each type over time</a></li>
+  <li><a href="#orbit-region" id="toc-orbit-region" class="nav-link" data-scroll-target="#orbit-region">Orbit Region</a></li>
+  <li><a href="#basic-line-plot-of-total" id="toc-basic-line-plot-of-total" class="nav-link" data-scroll-target="#basic-line-plot-of-total">Basic Line Plot of Total</a></li>
   </ul>
 </nav>
     </div>
@@ -116,8 +125,14 @@ ul.task-list li input[type="checkbox"] {
 
 <p>Citing</p>
 <p>United Nations Office for Outer Space Affairs (2026) – with major processing by Our World in Data</p>
-<div id="550070e8" class="cell" data-execution_count="3">
-<div class="cell-output cell-output-display" data-execution_count="3">
+<section id="setting-up-notebook-and-matplotlib-params" class="level1">
+<h1>Setting Up Notebook and Matplotlib Params</h1>
+</section>
+<section id="experimentation-with-first-data-set" class="level1">
+<h1>Experimentation with first data set</h1>
+<p>Note: this data ended up being too dirty for me to clean effectively and not comprehensive enough</p>
+<div id="550070e8" class="cell" data-execution_count="113">
+<div class="cell-output cell-output-display" data-execution_count="113">
 <div>
 
 
@@ -280,8 +295,9 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <section id="ucs-satellite-database-from-1957-2026" class="level2">
 <h2 class="anchored" data-anchor-id="ucs-satellite-database-from-1957-2026">UCS-Satellite Database from 1957-2026</h2>
-<div id="12793b84" class="cell" data-execution_count="4">
-<div class="cell-output cell-output-display" data-execution_count="4">
+<p>Note: This data was similarly not comprehensive enough and there was left out of the final project</p>
+<div id="12793b84" class="cell" data-execution_count="93">
+<div class="cell-output cell-output-display" data-execution_count="93">
 <div>
 
 
@@ -560,8 +576,8 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 </div>
-<div id="bea41e89" class="cell" data-execution_count="7">
-<div class="cell-output cell-output-display" data-execution_count="7">
+<div id="bea41e89" class="cell" data-execution_count="96">
+<div class="cell-output cell-output-display" data-execution_count="96">
 <pre><code>Country of Operator/Owner
 USA               5165
 United Kingdom     651
@@ -577,8 +593,8 @@ Estonia              1
 Name: count, Length: 75, dtype: int64</code></pre>
 </div>
 </div>
-<div id="d4065c41" class="cell" data-execution_count="8">
-<div class="cell-output cell-output-display" data-execution_count="8">
+<div id="d4065c41" class="cell" data-execution_count="97">
+<div class="cell-output cell-output-display" data-execution_count="97">
 <div>
 
 
@@ -622,31 +638,30 @@ Name: count, Length: 75, dtype: int64</code></pre>
 </div>
 </div>
 </div>
-<div id="ab11d47f" class="cell" data-execution_count="55">
+<div id="ab11d47f" class="cell" data-execution_count="103">
 <div class="cell-output cell-output-stderr">
-<pre><code>findfont: Failed to find font weight normal, now using 700.
-/var/folders/v1/hryn5p353mzgt1vxf4q_fckh0000gn/T/ipykernel_6475/205013967.py:3: UserWarning: The palette list has more values (10) than needed (6), which may not be intended.
-  sns.barplot(data=top_6, x="Satellites", y="Country", ax=ax, hue="Country", palette=country_palette, width=0.5, edgecolor="none")
-findfont: Failed to find font weight normal, now using 700.</code></pre>
+<pre><code>/var/folders/v1/hryn5p353mzgt1vxf4q_fckh0000gn/T/ipykernel_1210/1107353905.py:3: UserWarning: The palette list has more values (10) than needed (6), which may not be intended.
+  sns.barplot(data=top_6, x="Satellites", y="Country", ax=ax, hue="Country", palette=country_palette, width=0.5, edgecolor="none")</code></pre>
 </div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="space_objects_workbook_files/figure-html/cell-13-output-2.png" class="img-fluid figure-img"></p>
+<p><img src="space_objects_workbook_files/figure-html/cell-15-output-2.png" class="img-fluid figure-img"></p>
 </figure>
 </div>
 </div>
 </div>
 </section>
+</section>
 <section id="satcat-data-1957-2026-short-list" class="level1">
 <h1>Satcat data (1957-2026) short list</h1>
 <p>goal with this data is to get 2023-2026</p>
-<div id="8bc53c15" class="cell" data-execution_count="13">
+<div id="8bc53c15" class="cell" data-execution_count="123">
 <div class="cell-output cell-output-stderr">
 <pre><code>/var/folders/v1/hryn5p353mzgt1vxf4q_fckh0000gn/T/ipykernel_6475/350521629.py:1: DtypeWarning: Columns (0: Satcat, 1: Perigee, 2: Apogee, 3: Inc) have mixed types. Specify dtype option on import or set low_memory=False.
   satcat = pd.read_csv("satcat.tsv", sep="\t")</code></pre>
 </div>
-<div class="cell-output cell-output-display" data-execution_count="13">
+<div class="cell-output cell-output-display" data-execution_count="123">
 <div>
 
 
@@ -805,12 +820,12 @@ findfont: Failed to find font weight normal, now using 700.</code></pre>
 </div>
 </div>
 </div>
-<div id="7941deb1" class="cell" data-execution_count="14">
-<div class="cell-output cell-output-display" data-execution_count="14">
+<div id="7941deb1" class="cell" data-execution_count="124">
+<div class="cell-output cell-output-display" data-execution_count="124">
 <pre><code>(69999, 42)</code></pre>
 </div>
 </div>
-<div id="aa88fb8e" class="cell" data-execution_count="15">
+<div id="aa88fb8e" class="cell" data-execution_count="125">
 <div class="cell-output cell-output-stdout">
 <pre><code>&lt;class 'pandas.DataFrame'&gt;
 RangeIndex: 69999 entries, 1 to 69999
@@ -863,8 +878,8 @@ dtypes: float64(6), object(4), str(32)
 memory usage: 33.3+ MB</code></pre>
 </div>
 </div>
-<div id="4d660aa7" class="cell" data-execution_count="16">
-<div class="cell-output cell-output-display" data-execution_count="16">
+<div id="4d660aa7" class="cell" data-execution_count="126">
+<div class="cell-output cell-output-display" data-execution_count="126">
 <div>
 
 
@@ -929,13 +944,8 @@ memory usage: 33.3+ MB</code></pre>
 </section>
 <section id="satcat-1957-2026-extended" class="level1">
 <h1>Satcat 1957-2026 extended</h1>
-<div id="f74ba476" class="cell" data-execution_count="17">
-<div class="cell-output cell-output-display">
-<pre><code>Unable to display output for mime type(s): application/vnd.plotly.v1+json</code></pre>
-</div>
-</div>
-<div id="84d59801" class="cell" data-execution_count="19">
-<div class="cell-output cell-output-display" data-execution_count="19">
+<div id="84d59801" class="cell" data-execution_count="129">
+<div class="cell-output cell-output-display" data-execution_count="129">
 <div>
 
 
@@ -1094,7 +1104,7 @@ memory usage: 33.3+ MB</code></pre>
 </div>
 </div>
 </div>
-<div id="58c443ac" class="cell" data-execution_count="20">
+<div id="58c443ac" class="cell" data-execution_count="130">
 <div class="cell-output cell-output-stdout">
 <pre><code>&lt;class 'pandas.DataFrame'&gt;
 RangeIndex: 1522 entries, 1 to 1522
@@ -1147,16 +1157,16 @@ dtypes: float64(9), str(33)
 memory usage: 763.4 KB</code></pre>
 </div>
 </div>
-<div id="719a0566" class="cell" data-execution_count="21">
+<div id="719a0566" class="cell" data-execution_count="131">
 <div class="cell-output cell-output-stdout">
 <pre><code>2026</code></pre>
 </div>
-<div class="cell-output cell-output-display" data-execution_count="21">
+<div class="cell-output cell-output-display" data-execution_count="131">
 <pre><code>'1981'</code></pre>
 </div>
 </div>
-<div id="75014c29" class="cell" data-execution_count="23">
-<div class="cell-output cell-output-display" data-execution_count="23">
+<div id="75014c29" class="cell" data-execution_count="133">
+<div class="cell-output cell-output-display" data-execution_count="133">
 <pre><code>1                                LusoSpace
 2                         SpaceX (Seattle)
 3                         SpaceX (Seattle)
@@ -1171,8 +1181,8 @@ memory usage: 763.4 KB</code></pre>
 Name: Operator, Length: 1493, dtype: str</code></pre>
 </div>
 </div>
-<div id="923234de" class="cell" data-execution_count="24">
-<div class="cell-output cell-output-display" data-execution_count="24">
+<div id="923234de" class="cell" data-execution_count="134">
+<div class="cell-output cell-output-display" data-execution_count="134">
 <div>
 
 
@@ -1291,8 +1301,8 @@ Name: Operator, Length: 1493, dtype: str</code></pre>
 </div>
 </div>
 </div>
-<div id="c7de56d2" class="cell" data-execution_count="25">
-<div class="cell-output cell-output-display" data-execution_count="25">
+<div id="c7de56d2" class="cell" data-execution_count="135">
+<div class="cell-output cell-output-display" data-execution_count="135">
 <pre><code>&lt;bound method DataFrame.info of                                               Operator  Satellites
 0                                     SpaceX (Seattle)         606
 1                 US Space Force Space Systems Command         189
@@ -1309,21 +1319,22 @@ Name: Operator, Length: 1493, dtype: str</code></pre>
 [141 rows x 2 columns]&gt;</code></pre>
 </div>
 </div>
-<div id="17460785" class="cell" data-execution_count="28">
+<div id="17460785" class="cell" data-execution_count="138">
 <div class="cell-output cell-output-display">
 <pre><code>Unable to display output for mime type(s): application/vnd.plotly.v1+json</code></pre>
 </div>
 </div>
 </section>
 <section id="yearly-by-country" class="level1">
-<h1>Yearly By Country!</h1>
-<div id="5eb9d63e" class="cell" data-execution_count="30">
+<h1>Yearly By Country</h1>
+<p>This uses data from Our World in Data</p>
+<div id="5eb9d63e" class="cell" data-execution_count="40">
 <div class="cell-output cell-output-stdout">
-<pre><code>This data set containts 116 unique values</code></pre>
+<pre><code>This data set containts 102 unique values</code></pre>
 </div>
 </div>
-<div id="ae95229f" class="cell" data-execution_count="85">
-<div class="cell-output cell-output-display" data-execution_count="85">
+<div id="ae95229f" class="cell" data-execution_count="41">
+<div class="cell-output cell-output-display" data-execution_count="41">
 <pre><code>['Russia',
  'United States',
  'China',
@@ -1336,9 +1347,939 @@ Name: Operator, Length: 1493, dtype: str</code></pre>
  'Italy']</code></pre>
 </div>
 </div>
-<div id="4c64accd" class="cell">
+<div id="4c64accd" class="cell" data-execution_count="130">
 <div class="cell-output cell-output-display">
 <pre><code>Unable to display output for mime type(s): application/vnd.plotly.v1+json</code></pre>
+</div>
+</div>
+</section>
+<section id="fetching-current-objects-in-orbit-data" class="level1">
+<h1>Fetching current objects in orbit data</h1>
+<p>This data comes from a website that has already cleaned data directly from CelesTrack, which provides the most accruate and up-to-date information to satellites and other orbiting objects</p>
+<div id="0750d525" class="cell" data-execution_count="3">
+<div class="cell-output cell-output-stdout">
+<pre><code>200</code></pre>
+</div>
+</div>
+<div id="d10e5391" class="cell" data-execution_count="4">
+<div class="cell-output cell-output-stdout">
+<pre><code>False</code></pre>
+</div>
+</div>
+<div id="f2d3253e" class="cell" data-execution_count="7">
+<div class="cell-output cell-output-stdout">
+<pre><code>200
+dict_keys(['objects', 'total', 'page', 'pageSize'])
+50</code></pre>
+</div>
+</div>
+<div id="a3703fd5" class="cell" data-execution_count="8">
+<div class="cell-output cell-output-stdout">
+<pre><code>200
+dict_keys(['objects', 'total', 'page', 'pageSize'])
+50</code></pre>
+</div>
+</div>
+<div id="b1c95beb" class="cell" data-execution_count="9">
+<div class="cell-output cell-output-stdout">
+<pre><code>35285 706</code></pre>
+</div>
+</div>
+<div id="21a6ac22" class="cell" data-execution_count="10">
+<div class="cell-output cell-output-stdout">
+<pre><code>150
+150</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="10">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">id</th>
+<th data-quarto-table-cell-role="th">catalogNumber</th>
+<th data-quarto-table-cell-role="th">name</th>
+<th data-quarto-table-cell-role="th">objectType</th>
+<th data-quarto-table-cell-role="th">orbitRegion</th>
+<th data-quarto-table-cell-role="th">launchDate</th>
+<th data-quarto-table-cell-role="th">apogeeKm</th>
+<th data-quarto-table-cell-role="th">perigeeKm</th>
+<th data-quarto-table-cell-role="th">inclinationDeg</th>
+<th data-quarto-table-cell-role="th">periodMin</th>
+<th data-quarto-table-cell-role="th">operator</th>
+<th data-quarto-table-cell-role="th">launchSite</th>
+<th data-quarto-table-cell-role="th">intlDesignator</th>
+<th data-quarto-table-cell-role="th">status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>5</td>
+<td>5</td>
+<td>VANGUARD 1</td>
+<td>inactive_satellite</td>
+<td>MEO</td>
+<td>1958-03-17</td>
+<td>3819</td>
+<td>651</td>
+<td>34.24</td>
+<td>132.58</td>
+<td>US</td>
+<td>AFETR</td>
+<td>1958-002B</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>11</td>
+<td>11</td>
+<td>VANGUARD 2</td>
+<td>inactive_satellite</td>
+<td>LEO</td>
+<td>1959-02-17</td>
+<td>2894</td>
+<td>552</td>
+<td>32.87</td>
+<td>120.94</td>
+<td>US</td>
+<td>AFETR</td>
+<td>1959-001A</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>12</td>
+<td>12</td>
+<td>VANGUARD R/B</td>
+<td>rocket_body</td>
+<td>LEO</td>
+<td>1959-02-17</td>
+<td>3283</td>
+<td>555</td>
+<td>32.91</td>
+<td>125.35</td>
+<td>US</td>
+<td>AFETR</td>
+<td>1959-001B</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>16</td>
+<td>16</td>
+<td>VANGUARD R/B</td>
+<td>rocket_body</td>
+<td>MEO</td>
+<td>1958-03-17</td>
+<td>4212</td>
+<td>654</td>
+<td>34.26</td>
+<td>137.19</td>
+<td>US</td>
+<td>AFETR</td>
+<td>1958-002A</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>20</td>
+<td>20</td>
+<td>VANGUARD 3</td>
+<td>inactive_satellite</td>
+<td>LEO</td>
+<td>1959-09-18</td>
+<td>3201</td>
+<td>509</td>
+<td>33.35</td>
+<td>123.91</td>
+<td>US</td>
+<td>AFETR</td>
+<td>1959-007A</td>
+<td>NaN</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="df5b0aa7" class="cell" data-execution_count="12">
+<div class="cell-output cell-output-stdout">
+<pre><code>35285 35285</code></pre>
+</div>
+</div>
+<div id="4341049e" class="cell" data-execution_count="9">
+<div class="cell-output cell-output-display" data-execution_count="9">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">id</th>
+<th data-quarto-table-cell-role="th">catalogNumber</th>
+<th data-quarto-table-cell-role="th">name</th>
+<th data-quarto-table-cell-role="th">objectType</th>
+<th data-quarto-table-cell-role="th">orbitRegion</th>
+<th data-quarto-table-cell-role="th">launchDate</th>
+<th data-quarto-table-cell-role="th">apogeeKm</th>
+<th data-quarto-table-cell-role="th">perigeeKm</th>
+<th data-quarto-table-cell-role="th">inclinationDeg</th>
+<th data-quarto-table-cell-role="th">periodMin</th>
+<th data-quarto-table-cell-role="th">operator</th>
+<th data-quarto-table-cell-role="th">launchSite</th>
+<th data-quarto-table-cell-role="th">intlDesignator</th>
+<th data-quarto-table-cell-role="th">status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>5</td>
+<td>5</td>
+<td>VANGUARD 1</td>
+<td>inactive_satellite</td>
+<td>MEO</td>
+<td>1958-03-17</td>
+<td>3819.0</td>
+<td>651.0</td>
+<td>34.24</td>
+<td>132.58</td>
+<td>US</td>
+<td>AFETR</td>
+<td>1958-002B</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>11</td>
+<td>11</td>
+<td>VANGUARD 2</td>
+<td>inactive_satellite</td>
+<td>LEO</td>
+<td>1959-02-17</td>
+<td>2894.0</td>
+<td>552.0</td>
+<td>32.87</td>
+<td>120.94</td>
+<td>US</td>
+<td>AFETR</td>
+<td>1959-001A</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>12</td>
+<td>12</td>
+<td>VANGUARD R/B</td>
+<td>rocket_body</td>
+<td>LEO</td>
+<td>1959-02-17</td>
+<td>3283.0</td>
+<td>555.0</td>
+<td>32.91</td>
+<td>125.35</td>
+<td>US</td>
+<td>AFETR</td>
+<td>1959-001B</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>16</td>
+<td>16</td>
+<td>VANGUARD R/B</td>
+<td>rocket_body</td>
+<td>MEO</td>
+<td>1958-03-17</td>
+<td>4212.0</td>
+<td>654.0</td>
+<td>34.26</td>
+<td>137.19</td>
+<td>US</td>
+<td>AFETR</td>
+<td>1958-002A</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>20</td>
+<td>20</td>
+<td>VANGUARD 3</td>
+<td>inactive_satellite</td>
+<td>LEO</td>
+<td>1959-09-18</td>
+<td>3201.0</td>
+<td>509.0</td>
+<td>33.35</td>
+<td>123.91</td>
+<td>US</td>
+<td>AFETR</td>
+<td>1959-007A</td>
+<td>NaN</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="7ac171b5" class="cell" data-execution_count="14">
+<div class="cell-output cell-output-display" data-execution_count="14">
+<pre><code>35</code></pre>
+</div>
+</div>
+</section>
+<section id="attempt-to-make-3d-visualzation" class="level1">
+<h1>Attempt to make 3D visualzation</h1>
+<p>Note: This was ultimately not included in the final project, but was an attempt at visualizing the density of objects in Earth’s orbit</p>
+<div id="5826a0ca" class="cell">
+<div class="cell-output cell-output-display" data-execution_count="62">
+<pre><code>operator  id   
+AB        14234    1
+          15383    1
+          15560    1
+          15825    1
+          23948    1
+Name: count, dtype: int64</code></pre>
+</div>
+</div>
+<div id="795f7360" class="cell">
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="space_objects_workbook_files/figure-html/cell-46-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="1b86d584" class="cell" data-execution_count="67">
+<div class="cell-output cell-output-display" data-execution_count="67">
+<pre><code>orbitRegion
+LEO        29460
+MEO         3681
+GEO         1255
+HEO          564
+unknown      333
+Name: count, dtype: int64</code></pre>
+</div>
+</div>
+<div id="6197983a" class="cell" data-execution_count="71">
+<div class="cell-output cell-output-stderr">
+<pre><code>/Users/lila/miniforge3/envs/math-1505/lib/python3.12/site-packages/seaborn/axisgrid.py:1832: UserWarning: The palette list has more values (10) than needed (5), which may not be intended.
+  func(x=self.x, y=self.y, **kwargs)
+/Users/lila/miniforge3/envs/math-1505/lib/python3.12/site-packages/seaborn/axisgrid.py:1883: UserWarning: The palette list has more values (10) than needed (5), which may not be intended.
+  func(x=self.x, ax=self.ax_marg_x, **kwargs)
+/Users/lila/miniforge3/envs/math-1505/lib/python3.12/site-packages/seaborn/axisgrid.py:1889: UserWarning: The palette list has more values (10) than needed (5), which may not be intended.
+  func(y=self.y, ax=self.ax_marg_y, **kwargs)</code></pre>
+</div>
+<div class="cell-output cell-output-error">
+<div class="ansi-escaped-output">
+<pre><span class="ansi-red-fg">---------------------------------------------------------------------------</span>
+<span class="ansi-red-fg">AttributeError</span>                            Traceback (most recent call last)
+<span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[71]</span><span class="ansi-green-fg">, line 15</span>
+<span class="ansi-green-fg">     11</span>     height=<span class="ansi-green-fg">10</span>,
+<span class="ansi-green-fg">     12</span>     <span style="font-style:italic;color:rgb(95,135,135)"># kind="hex")</span>
+<span class="ansi-green-fg">     13</span> )
+<span class="ansi-green-fg">     14</span> <span style="font-style:italic;color:rgb(95,135,135)"># plot.ax_joint.set_xscale("log")</span>
+<span class="ansi-green-fg">---&gt; </span><span class="ansi-green-fg">15</span> ax.set(xlim=objects_orbit[<span class="ansi-yellow-fg">"inclinationDeg"</span>].max(), ylim=objects_orbit[<span class="ansi-yellow-fg">"apogeeKm"</span>].max())
+<span class="ansi-green-fg">     16</span> plt.show()
+
+<span class="ansi-cyan-fg">File </span><span class="ansi-green-fg">~/miniforge3/envs/math-1505/lib/python3.12/site-packages/seaborn/axisgrid.py:42</span>, in <span class="ansi-cyan-fg">_BaseGrid.set</span><span class="ansi-blue-fg">(self, **kwargs)</span>
+<span class="ansi-green-fg">     40</span> <span style="font-weight:bold;color:rgb(0,135,0)">def</span><span style="color:rgb(188,188,188)"> </span><span class="ansi-blue-fg">set</span>(<span style="color:rgb(0,135,0)">self</span>, **kwargs):
+<span class="ansi-green-fg">     41</span> <span style="color:rgb(188,188,188)">    </span><span style="font-style:italic" class="ansi-yellow-fg">"""Set attributes on each subplot Axes."""</span>
+<span class="ansi-green-fg">---&gt; </span><span class="ansi-green-fg">42</span>     <span style="font-weight:bold;color:rgb(0,135,0)">for</span> ax <span style="font-weight:bold;color:rgb(175,0,255)">in</span> <span class="ansi-black-fg ansi-yellow-bg">self</span><span class="ansi-black-fg ansi-yellow-bg">.</span><span class="ansi-black-fg ansi-yellow-bg">axes</span>.flat:
+<span class="ansi-green-fg">     43</span>         <span style="font-weight:bold;color:rgb(0,135,0)">if</span> ax <span style="font-weight:bold;color:rgb(175,0,255)">is</span> <span style="font-weight:bold;color:rgb(175,0,255)">not</span> <span style="font-weight:bold;color:rgb(0,135,0)">None</span>:  <span style="font-style:italic;color:rgb(95,135,135)"># Handle removed axes</span>
+<span class="ansi-green-fg">     44</span>             ax.set(**kwargs)
+
+<span class="ansi-red-fg">AttributeError</span>: 'JointGrid' object has no attribute 'axes'</pre>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<pre><code>&lt;Figure size 800x800 with 0 Axes&gt;</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="space_objects_workbook_files/figure-html/cell-49-output-4.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="dacb945d" class="cell" data-execution_count="150">
+<div class="cell-output cell-output-stdout">
+<pre><code>['MEO', 'LEO', 'GEO', 'HEO', 'unknown']</code></pre>
+</div>
+</div>
+<div id="c2dc6412" class="cell" data-execution_count="160">
+<div class="cell-output cell-output-error">
+<div class="ansi-escaped-output">
+<pre><span class="ansi-red-fg">---------------------------------------------------------------------------</span>
+<span class="ansi-red-fg">AttributeError</span>                            Traceback (most recent call last)
+<span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[160]</span><span class="ansi-green-fg">, line 11</span>
+<span class="ansi-green-fg">      7</span>               gridsize=<span class="ansi-green-fg">30</span>, yscale=<span class="ansi-yellow-fg">"log"</span>, mincnt=<span class="ansi-green-fg">1</span>, bins=<span class="ansi-yellow-fg">"log"</span>,cmap=custom_cmap)
+<span class="ansi-green-fg">      8</span> <span style="font-weight:bold;color:rgb(0,135,0)">for</span> i <span style="font-weight:bold;color:rgb(0,135,0)">in</span> range(<span class="ansi-green-fg">0</span>, len(orbit_type_list_names)):
+<span class="ansi-green-fg">      9</span>     axs[i].set_title(orbit_type_list_names[i], fontweight=<span class="ansi-yellow-fg">"bold"</span>, fontsize=<span class="ansi-green-fg">17</span>, loc=<span class="ansi-yellow-fg">"left"</span>, pad=<span class="ansi-green-fg">20</span>)
+<span class="ansi-green-fg">     10</span> 
+<span class="ansi-green-fg">---&gt; </span><span class="ansi-green-fg">11</span> axs.update_layout(
+<span class="ansi-green-fg">     12</span>     title = dict(text="&lt;b&gt;Same Orbit Pattern for LEO, MEO, HEO Objects&lt;/b&gt;",
+<span class="ansi-green-fg">     13</span>                    x=<span class="ansi-green-fg">0.05</span>, font=dict(size=<span class="ansi-green-fg">17</span>)),
+<span class="ansi-green-fg">     14</span>     font = dict(family=<span class="ansi-yellow-fg">"Roboto, sans-serif"</span>, color = <span class="ansi-yellow-fg">"#e1efe6"</span>),
+
+<span class="ansi-red-fg">AttributeError</span>: 'numpy.ndarray' object has no attribute 'update_layout'</pre>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="space_objects_workbook_files/figure-html/cell-52-output-2.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="number-of-each-type-over-time" class="level1">
+<h1>Number of each type over time</h1>
+<div id="bca0b73b" class="cell" data-execution_count="386">
+<div class="cell-output cell-output-display" data-execution_count="386">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">id</th>
+<th data-quarto-table-cell-role="th">catalogNumber</th>
+<th data-quarto-table-cell-role="th">name</th>
+<th data-quarto-table-cell-role="th">objectType</th>
+<th data-quarto-table-cell-role="th">orbitRegion</th>
+<th data-quarto-table-cell-role="th">launchDate</th>
+<th data-quarto-table-cell-role="th">apogeeKm</th>
+<th data-quarto-table-cell-role="th">perigeeKm</th>
+<th data-quarto-table-cell-role="th">inclinationDeg</th>
+<th data-quarto-table-cell-role="th">periodMin</th>
+<th data-quarto-table-cell-role="th">operator</th>
+<th data-quarto-table-cell-role="th">launchSite</th>
+<th data-quarto-table-cell-role="th">intlDesignator</th>
+<th data-quarto-table-cell-role="th">status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>5</td>
+<td>5</td>
+<td>VANGUARD 1</td>
+<td>inactive_satellite</td>
+<td>MEO</td>
+<td>1958-03-17</td>
+<td>3819.0</td>
+<td>651.0</td>
+<td>34.24</td>
+<td>132.58</td>
+<td>US</td>
+<td>AFETR</td>
+<td>1958-002B</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>11</td>
+<td>11</td>
+<td>VANGUARD 2</td>
+<td>inactive_satellite</td>
+<td>LEO</td>
+<td>1959-02-17</td>
+<td>2894.0</td>
+<td>552.0</td>
+<td>32.87</td>
+<td>120.94</td>
+<td>US</td>
+<td>AFETR</td>
+<td>1959-001A</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>12</td>
+<td>12</td>
+<td>VANGUARD R/B</td>
+<td>rocket_body</td>
+<td>LEO</td>
+<td>1959-02-17</td>
+<td>3283.0</td>
+<td>555.0</td>
+<td>32.91</td>
+<td>125.35</td>
+<td>US</td>
+<td>AFETR</td>
+<td>1959-001B</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>16</td>
+<td>16</td>
+<td>VANGUARD R/B</td>
+<td>rocket_body</td>
+<td>MEO</td>
+<td>1958-03-17</td>
+<td>4212.0</td>
+<td>654.0</td>
+<td>34.26</td>
+<td>137.19</td>
+<td>US</td>
+<td>AFETR</td>
+<td>1958-002A</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>20</td>
+<td>20</td>
+<td>VANGUARD 3</td>
+<td>inactive_satellite</td>
+<td>LEO</td>
+<td>1959-09-18</td>
+<td>3201.0</td>
+<td>509.0</td>
+<td>33.35</td>
+<td>123.91</td>
+<td>US</td>
+<td>AFETR</td>
+<td>1959-007A</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">...</th>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">35280</th>
+<td>101522</td>
+<td>101522</td>
+<td>OBJECT A</td>
+<td>active_satellite</td>
+<td>LEO</td>
+<td>2026-11-29</td>
+<td>547.0</td>
+<td>531.0</td>
+<td>97.54</td>
+<td>95.42</td>
+<td>PRC</td>
+<td>TAISC</td>
+<td>2026-270A</td>
+<td>+</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">35281</th>
+<td>101523</td>
+<td>101523</td>
+<td>OBJECT B</td>
+<td>active_satellite</td>
+<td>LEO</td>
+<td>2026-11-29</td>
+<td>546.0</td>
+<td>532.0</td>
+<td>97.54</td>
+<td>95.42</td>
+<td>PRC</td>
+<td>TAISC</td>
+<td>2026-270B</td>
+<td>+</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">35282</th>
+<td>101524</td>
+<td>101524</td>
+<td>OBJECT C</td>
+<td>active_satellite</td>
+<td>LEO</td>
+<td>2026-11-29</td>
+<td>544.0</td>
+<td>531.0</td>
+<td>97.54</td>
+<td>95.39</td>
+<td>PRC</td>
+<td>TAISC</td>
+<td>2026-270C</td>
+<td>+</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">35283</th>
+<td>101525</td>
+<td>101525</td>
+<td>OBJECT D</td>
+<td>active_satellite</td>
+<td>LEO</td>
+<td>2026-11-29</td>
+<td>542.0</td>
+<td>531.0</td>
+<td>97.54</td>
+<td>95.37</td>
+<td>PRC</td>
+<td>TAISC</td>
+<td>2026-270D</td>
+<td>+</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">35284</th>
+<td>101526</td>
+<td>101526</td>
+<td>CZ-6C R/B</td>
+<td>rocket_body</td>
+<td>LEO</td>
+<td>2026-11-29</td>
+<td>518.0</td>
+<td>447.0</td>
+<td>97.54</td>
+<td>94.25</td>
+<td>PRC</td>
+<td>TAISC</td>
+<td>2026-270E</td>
+<td>NaN</td>
+</tr>
+</tbody>
+</table>
+
+<p>32975 rows × 14 columns</p>
+</div>
+</div>
+</div>
+<div id="a8e7f42f" class="cell" data-execution_count="387">
+<div class="cell-output cell-output-display" data-execution_count="387">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">orbitRegion</th>
+<th data-quarto-table-cell-role="th">GEO</th>
+<th data-quarto-table-cell-role="th">HEO</th>
+<th data-quarto-table-cell-role="th">LEO</th>
+<th data-quarto-table-cell-role="th">MEO</th>
+<th data-quarto-table-cell-role="th">unknown</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">launchYear</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">1958</th>
+<td>0</td>
+<td>0</td>
+<td>2</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1959</th>
+<td>0</td>
+<td>0</td>
+<td>5</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">1960</th>
+<td>0</td>
+<td>0</td>
+<td>12</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1961</th>
+<td>0</td>
+<td>0</td>
+<td>193</td>
+<td>17</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">1962</th>
+<td>0</td>
+<td>0</td>
+<td>16</td>
+<td>9</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="71b5bb93" class="cell" data-execution_count="388">
+<div class="cell-output cell-output-stdout">
+<pre><code>Average of yearly LEO shares: 65.7%
+LEO share of all launches:    82.3%</code></pre>
+</div>
+</div>
+<div id="175e35aa" class="cell" data-execution_count="390">
+<div class="cell-output cell-output-display" data-execution_count="390">
+<pre><code>np.int32(2026)</code></pre>
+</div>
+</div>
+<div id="3639cc74" class="cell" data-execution_count="391">
+<div class="cell-output cell-output-display" data-execution_count="391">
+<pre><code>np.int32(1958)</code></pre>
+</div>
+</div>
+<div id="0d61d3cd" class="cell" data-execution_count="392">
+<div class="cell-output cell-output-display" data-execution_count="392">
+<pre><code>array([1958, 1959, 1960, 1961, 1962, 1963, 1964, 1965, 1966, 1967, 1968,
+       1969, 1970, 1971, 1972, 1973, 1974, 1975, 1976, 1977, 1978, 1979,
+       1980, 1981, 1982, 1983, 1984, 1985, 1986, 1987, 1988, 1989, 1990,
+       1991, 1992, 1993, 1994, 1995, 1996, 1997, 1998, 1999, 2000, 2001,
+       2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012,
+       2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023,
+       2024, 2025, 2026], dtype=int32)</code></pre>
+</div>
+</div>
+<div id="35f285fb" class="cell" data-execution_count="442">
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="space_objects_workbook_files/figure-html/cell-62-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="orbit-region" class="level1">
+<h1>Orbit Region</h1>
+<div id="c7992995" class="cell" data-execution_count="443">
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="space_objects_workbook_files/figure-html/cell-63-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="basic-line-plot-of-total" class="level1">
+<h1>Basic Line Plot of Total</h1>
+<p>The data used for these graphs come from Our World in Data, because despite only covering items up until 2025, it doesn’t include debris. Removing debris from the objects_orbit data set would prove too complicated because it relies heavily on historical knowledge of efforts by governments to descroty their satellites or stations that result in debris — some of which often went uncounted.</p>
+<div id="ac7cdf0e" class="cell">
+<div class="cell-output cell-output-display" data-execution_count="396">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Year</th>
+<th data-quarto-table-cell-role="th">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>1958</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>1959</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>1960</td>
+<td>12</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>1961</td>
+<td>210</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>1962</td>
+<td>25</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">...</th>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">64</th>
+<td>2022</td>
+<td>2407</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">65</th>
+<td>2023</td>
+<td>2340</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">66</th>
+<td>2024</td>
+<td>3180</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">67</th>
+<td>2025</td>
+<td>4477</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">68</th>
+<td>2026</td>
+<td>3984</td>
+</tr>
+</tbody>
+</table>
+
+<p>69 rows × 2 columns</p>
+</div>
+</div>
+</div>
+<div id="d5663ea3" class="cell" data-execution_count="408">
+<div class="cell-output cell-output-display" data-execution_count="408">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Year</th>
+<th data-quarto-table-cell-role="th">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>1957</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>1958</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>1959</td>
+<td>14</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>1960</td>
+<td>20</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>1961</td>
+<td>38</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">...</th>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">64</th>
+<td>2021</td>
+<td>1814</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">65</th>
+<td>2022</td>
+<td>2479</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">66</th>
+<td>2023</td>
+<td>2903</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">67</th>
+<td>2024</td>
+<td>2849</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">68</th>
+<td>2025</td>
+<td>4510</td>
+</tr>
+</tbody>
+</table>
+
+<p>69 rows × 2 columns</p>
+</div>
+</div>
+</div>
+<div id="68fd6a82" class="cell" data-execution_count="409">
+<div class="cell-output cell-output-stdout">
+<pre><code>125.7
+7542</code></pre>
+</div>
+</div>
+<div id="b34bddf1" class="cell" data-execution_count="410">
+<div class="cell-output cell-output-stdout">
+<pre><code>1754.4
+17544</code></pre>
+</div>
+</div>
+<div id="c3c5a45d" class="cell" data-execution_count="414">
+<div class="cell-output cell-output-display" data-execution_count="414">
+<pre><code>np.float64(13.957040572792364)</code></pre>
+</div>
+</div>
+<div id="f1e18fe8" class="cell" data-execution_count="444">
+<div class="cell-output cell-output-stderr">
+<pre><code>/var/folders/v1/hryn5p353mzgt1vxf4q_fckh0000gn/T/ipykernel_83924/3760817112.py:22: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  fig8.show()</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="space_objects_workbook_files/figure-html/cell-69-output-2.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="9c9e7c0b" class="cell" data-execution_count="453">
+<div class="cell-output cell-output-stderr">
+<pre><code>/var/folders/v1/hryn5p353mzgt1vxf4q_fckh0000gn/T/ipykernel_83924/4236391807.py:52: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  fig9.show()</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="space_objects_workbook_files/figure-html/cell-70-output-2.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
 </div>
 </div>
 

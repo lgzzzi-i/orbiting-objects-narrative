@@ -6,13 +6,21 @@
 --ink-black: #000411ff; */
 
 body {
-    background-color:#000411;
+    background-color:#08090B;
 }
 
 h1, h2, h3 {
-    color: #e1efe6;
+    color: #E6EAF5;
 }
 
 a {
- color: #e1efe6;
+ color: #E6EAF5;
+}
+
+body {
+  cursor: url("images/my-cursor.png"), auto;
+}
+
+.centered {
+  text-align: center;
 }

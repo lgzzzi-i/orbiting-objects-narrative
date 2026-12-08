@@ -1,21 +1,74 @@
 ---
 title: "Earth's First Ring"
+author: Lila Gizzie
+date: 12-15-2026
+toc: false
+format:
+  html:
+    css: orbit_simulation/orbit-sim.css
+    include-in-header:
+      text: |
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+        <script type="importmap">
+        {
+          "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+          }
+        }
+        </script>
 ---
 
+:::{.centered data-latex=""}
 
+:::{.column-screen}
+![](space-objects/earth.png)
+:::
+
+![LEO Objects Dominate Launches](space-objects/LEO-share-of-launches.svg)
+![Orbit regions graph](space-objects/orbit-regions.svg)
+![Launches over Time major](space-objects/launches-over-time-big.svg)
+![Launches over time minors](space-objects/launches-over-time-minors.svg)
 
 ```{python}
 #| echo: false
-
-import plotly.express as px
+import numpy as np
 import pandas as pd
-import plotly.io as pio
+import matplotlib.pyplot as plt
+import seaborn as sns
+import requests
+import plotly.express as px
+import matplotlib as mpl
 
-pio.renderers.default = "plotly_mimetype+notebook_connected"
+mpl.rcParams['text.color'] = "#E6EAF5"        
+mpl.rcParams['axes.labelcolor'] = "#E6EAF5"     
+mpl.rcParams['xtick.color'] = "#E6EAF5"      
+mpl.rcParams['ytick.color'] = "#E6EAF5"   
+mpl.rcParams['axes.facecolor'] = "#14161B"
+mpl.rcParams['figure.facecolor'] = '#08090B'
+mpl.rcParams['font.family'] = 'serif'
+mpl.rcParams['font.size'] = 12
+mpl.rcParams['axes.titlesize'] = 17
+mpl.rcParams['axes.labelsize'] = 14   
+mpl.rcParams['xtick.labelsize'] = 12
+mpl.rcParams['ytick.labelsize'] = 12
+mpl.rcParams['legend.fontsize'] = 12
+mpl.rcParams['figure.titlesize'] = 18 
+
+categorical_colors = [
+    "#003d5c",
+    "#31497e",
+    "#674f95",
+    "#a14e9a",
+    "#d44c8d",
+    "#f9596f",
+    "#ff7a47",
+    "#ffa600"
+]
 
 yearlyLaunches = pd.read_csv("space-objects/yearly-number-of-objects-launched-into-outer-space.csv")
-
-country_palette = ["#669900","#c879ff", "#ccee66", "#006699", "#3399cc", "#990066", "#cc3399", "#ff6600", "#ff9900", "#ffcc00"]
 
 yearlyLaunches["Annual"] = yearlyLaunches["Annual number of objects launched into outer space"]
 
@@ -27,6 +80,8 @@ wide = wide.cumsum()
 long = wide.reset_index().melt(id_vars="Year", var_name="Entity", value_name="Annual")
 long = long.sort_values("Year")
 yearlyLaunches = long
+
+print(f'This data set containts {yearlyLaunches["Entity"].nunique()} unique values')
 
 top_10_launchers = yearlyLaunches.groupby("Entity")["Annual"].sum()
 top_10_launchers = top_10_launchers.sort_values(ascending=False).head(10)
@@ -42,7 +97,7 @@ fig2 = px.bar(yearlyLaunches_10,
             animation_group="Entity", 
             hover_name="Entity",
             color="Entity", 
-            color_discrete_sequence=country_palette, 
+            color_discrete_sequence=categorical_colors, 
             range_x=(1, yearlyLaunches_10["Annual"].max()+100),
             height = 400,
             width = 800,
@@ -51,20 +106,71 @@ fig2 = px.bar(yearlyLaunches_10,
             )
 
 fig2.update_layout(
-    title = dict(text="<b>Number of Satellites Launched by Country, 1957-2025</b>",
-               x=0.15, font=dict(size=17)),
-    font = dict(family="Roboto, sans-serif", color = "#e1efe6"),
+    title = dict(text="<b>Russia Recently Taken Over by US in Total Satellite Launches</b>",
+               x=0.05, font=dict(size=17)),
+    font = dict(family="serif", color = "#e1efe6"),
     showlegend=False,
-    paper_bgcolor = "#000411",
-    plot_bgcolor="#000411",
-    yaxis={"categoryorder" : "total ascending"}
+    paper_bgcolor = "#08090B",
+    plot_bgcolor="#14161B",
+    yaxis=dict({"categoryorder" : "total ascending"}, anchor="free", shift=-20)
     )
 
 for frame in fig2.frames:
     frame.layout.yaxis = {"categoryorder" : "total ascending"}
 
-fig2.update_yaxes(showgrid = True, gridcolor = "#aeb7b3", showline=False)
-
+fig2.update_yaxes(showgrid = False, gridcolor = "#08090B", showline=False, title_font=dict(style="italic"))
+fig2.update_xaxes(showgrid = True, gridcolor="#08090B", title_font=dict(style="italic"))
 
 fig2.show()
 ```
+
+```{=html}
+<div id="orbit-sim" class="column-page">
+  <div id="os-stage" class="os-stage"></div>
+  <div id="os-loading" class="os-loading">Loading the orbit simulation…</div>
+
+  <div class="os-header">
+    <div class="os-title">What 1 million more satellites would look like</div>
+    <p class="os-deck" id="os-scale"></p>
+
+    <div class="os-legend">
+      <button type="button" data-group="real" aria-pressed="true" title="Click to show or hide">
+        <i class="os-dot" style="--c:#6FB7D6"></i>Active Today<span class="os-n" id="os-n-real"></span>
+      </button>
+      <button type="button" data-group="debris" aria-pressed="true" title="Click to show or hide">
+        <i class="os-dot" style="--c:#DC8A9A"></i>Inactive/Debris<span class="os-n" id="os-n-debris"></span>
+      </button>
+      <button type="button" data-group="added" aria-pressed="true" title="Click to show or hide">
+        <i class="os-dot" style="--c:#E0B26F"></i>New Starlink Satellites<span class="os-n" id="os-n-added"></span>
+      </button>
+    </div>
+  </div>
+
+  <div id="os-loading" class="os-loading">Loading the orbit simulation…</div>
+    <div class="os-zoom">
+    <button type="button" id="os-zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
+    <button type="button" id="os-zoom-out" aria-label="Zoom out" title="Zoom out">−</button>
+    <div class="os-hint">⌘ or Ctrl<br>+ scroll to zoom</div>
+  </div>
+
+  <div class="os-panel">
+    <div class="os-readout">
+      <span class="os-count" id="os-count">16,567</span>
+      <span class="os-label">satellites shown</span>
+    </div>
+
+    <input class="os-slider" id="os-slider" type="range" min="16567" max="1016567" step="1" value="16567"
+           aria-label="Number of new Starlink satellites added">
+
+    <div class="os-ticks">
+      <span class="os-tick first" style="left: 0%"><b>Today</b><br>16,567</span>
+      <span class="os-tick os-hide-sm" style="left: 10%"><b>+100k</b><br>by 2035</span>
+      <span class="os-tick" style="left: 50%"><b>+500k</b><br>by 2038</span>
+      <span class="os-tick last" style="left: 100%"><b>+1M</b><br>by 2040</span>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="orbit_simulation/main.js"></script>
+```
+:::

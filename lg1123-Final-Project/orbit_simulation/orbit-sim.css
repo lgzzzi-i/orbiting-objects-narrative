@@ -1,0 +1,241 @@
+/* Every rule starts with #orbit-sim, so nothing here can change the rest of your page,
+   and your Quarto theme can't change the visualization. */
+
+#orbit-sim {
+  position: relative;
+  height: clamp(640px, 90vh, 820px);
+  margin: 2rem 0;
+  overflow: hidden;
+  background: #08090B;
+  color: #E8E8EA;
+  font-family: "Libre Franklin", "Franklin Gothic Medium", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+  text-align: 'left';
+}
+#orbit-sim *,
+#orbit-sim *::before,
+#orbit-sim *::after { box-sizing: border-box; }
+
+/* The 3D canvas fills the whole box; the header and panel float on top of it */
+#orbit-sim .os-stage { position: absolute; inset: 0; }
+#orbit-sim .os-stage canvas { display: block; }
+
+#orbit-sim .os-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  text-align: center;
+  font-size: 13px;
+  color: #8D9199;
+  pointer-events: none;
+}
+
+/* ---------- Header: title, scale note, legend ---------- */
+#orbit-sim .os-header {
+  position: absolute;
+  top: 20px;
+  left: 24px;
+  right: 24px;
+  max-width: 620px;
+  z-index: 2;
+  pointer-events: none;          /* lets you drag the globe through the text */
+}
+#orbit-sim .os-title {
+  margin: 0 0 8px;
+  font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.12;
+  color: #F4F4F5;
+}
+#orbit-sim .os-deck {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: #B3B6BD;
+}
+#orbit-sim .os-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #2A2D34;
+  font-size: 12px;
+  font-weight: 500;
+  color: #C9CBD1;
+}
+#orbit-sim .os-legend button {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  padding: 2px 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font: inherit;
+  color: #E8E8EA;
+  cursor: pointer;
+  pointer-events: auto;          /* the header ignores the mouse, but the buttons must not */
+}
+#orbit-sim .os-legend button:focus-visible { outline: 1px solid #8D9199; outline-offset: 4px; }
+#orbit-sim .os-legend button[aria-pressed="false"] { color: #6D7078; }
+#orbit-sim .os-legend button[aria-pressed="false"] .os-dot { background: transparent; }
+#orbit-sim .os-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: var(--c);
+  border: 1.5px solid var(--c);
+}
+#orbit-sim .os-n {
+  margin-left: 7px;
+  font-weight: 400;
+  color: #8D9199;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Bottom panel: count, slider, targets ---------- */
+#orbit-sim .os-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 16px;
+  z-index: 2;
+  width: min(960px, calc(100% - 48px));
+  margin: 0 auto;
+  padding-top: 12px;
+  border-top: 1px solid #2A2D34;
+}
+#orbit-sim .os-readout {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+#orbit-sim .os-count {
+  font-size: 30px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #E0B26F;
+}
+#orbit-sim .os-label {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #8D9199;
+}
+
+#orbit-sim .os-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 20px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+#orbit-sim .os-slider::-webkit-slider-runnable-track {
+  height: 3px;
+  background: #3A3D45;
+  border-radius: 2px;
+}
+#orbit-sim .os-slider::-moz-range-track {
+  height: 3px;
+  background: #3A3D45;
+  border-radius: 2px;
+}
+#orbit-sim .os-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -6.5px;
+  border: 2px solid #08090B;
+  border-radius: 50%;
+  background: #E0B26F;
+}
+#orbit-sim .os-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #08090B;
+  border-radius: 50%;
+  background: #E0B26F;
+}
+
+#orbit-sim .os-ticks { position: relative; height: 40px; margin: 4px 8px 0; }
+#orbit-sim .os-tick {
+  position: absolute;
+  transform: translateX(-50%);
+  font-size: 11px;
+  line-height: 1.35;
+  text-align: center;
+  color: #8D9199;
+  white-space: nowrap;
+}
+#orbit-sim .os-tick b { font-weight: 600; color: #E8E8EA; }
+#orbit-sim .os-tick.first { transform: none; text-align: left; }
+#orbit-sim .os-tick.last { transform: translateX(-100%); text-align: right; }
+#orbit-sim .os-tick::before {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 6px;
+  margin: 0 auto 3px;
+  background: #8D9199;
+}
+#orbit-sim .os-tick.first::before { margin-left: 0; }
+#orbit-sim .os-tick.last::before { margin-left: auto; margin-right: 0; }
+
+@media (max-width: 600px) {
+  #orbit-sim .os-title { font-size: 22px; }
+  #orbit-sim .os-deck { font-size: 12.5px; }
+  #orbit-sim .os-count { font-size: 24px; }
+  #orbit-sim .os-tick.os-hide-sm { display: none; }   /* too crowded on a phone */
+}
+
+/* ---------- Zoom buttons ---------- */
+#orbit-sim .os-zoom {
+  position: absolute;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+#orbit-sim .os-zoom button {
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #3A3D45;
+  border-radius: 50%;
+  background: rgba(17, 19, 23, 0.8);
+  color: #E8E8EA;
+  font: 500 20px/1 "Libre Franklin", Arial, sans-serif;
+  cursor: pointer;
+}
+#orbit-sim .os-zoom button:hover { border-color: #8D9199; }
+#orbit-sim .os-zoom button:focus-visible { outline: 1px solid #8D9199; outline-offset: 3px; }
+#orbit-sim .os-hint {
+  max-width: 76px;
+  margin-top: 4px;
+  font-size: 10px;
+  line-height: 1.3;
+  text-align: center;
+  color: #6D7078;
+}
+@media (max-width: 600px) {
+  #orbit-sim .os-zoom { right: 12px; }
+  #orbit-sim .os-hint { display: none; }
+}
