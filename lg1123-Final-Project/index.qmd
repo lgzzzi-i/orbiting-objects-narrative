@@ -1,7 +1,10 @@
 ---
-title: "Earth's First Ring"
+title: "Earth's Rings"
+subtitle: "Low Earth Orbit dynamics are shifting. Its effects on the average earthling—you and I—however, are questionable."
 author: Lila Gizzie
 date: 12-15-2026
+fontsize: 12pt
+foreground: '#E6EAF5'
 toc: false
 format:
   html:
@@ -19,158 +22,347 @@ format:
           }
         }
         </script>
+    grid:
+      margin-width: 0px
+resources:
+  - orbit_simulation/main.js
+  - orbit_simulation/*.json
 ---
+
+
+
+<img src="space-objects/earth.png" alt="Description" class="full-width-center">
+
 
 :::{.centered data-latex=""}
 
-:::{.column-screen}
-![](space-objects/earth.png)
-:::
+It’s not often that you find yourself in an area with minimal enough light pollution to look up at a night sky dotted with stars and constellations named after the Greeks or perhaps animals as observed by navigators thousands of years ago. Thus, when I get the chance, I look up. Moment’s staring face-to-face with a glimpse of the Milky Way from La Parque Nacional de Monte Perdido y Ordesa to stretching out on Cooper Field after an 10 p.m. practice to see planes and satellites darting through sky’s frame gift me small moments of reflection on our, humanity’s, trivial existence. Nonetheless, within that existence, we must interact with the mystery that is space. For a society with exponentially developing technology, that interaction has come to mean exploitation—both of Earth’s orbit and the politics surrounding it. We are thus entering a new era during which the night sky—with its simple mystery that stokes thought in people like me and scientists alike—may metamorphose into a polluted, man-made constellation. 
 
-![LEO Objects Dominate Launches](space-objects/LEO-share-of-launches.svg)
-![Orbit regions graph](space-objects/orbit-regions.svg)
-![Launches over Time major](space-objects/launches-over-time-big.svg)
-![Launches over time minors](space-objects/launches-over-time-minors.svg)
+Satellites are no new concept to global current affairs. The world has been launching objects through the atmosphere since the 1940s and into orbit since the 60s. Regarding satellites specifically, the US led the USSR and the world in total launches until 1973, at which point the USSR took the lead until 2020. In 2020, the US finally surpassed its competitor again and still leads launches as of alt. Other countries, such as Japan, China, and France, have led successful space and satellite programs over the years. No nation, however, has managed to push the US or Russia from the top-2 podium spots.
 
 ```{python}
 #| echo: false
+#necessary imports
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 import requests
 import plotly.express as px
+import plotly.graph_objects as go
 import matplotlib as mpl
 
-mpl.rcParams['text.color'] = "#E6EAF5"        
-mpl.rcParams['axes.labelcolor'] = "#E6EAF5"     
-mpl.rcParams['xtick.color'] = "#E6EAF5"      
-mpl.rcParams['ytick.color'] = "#E6EAF5"   
-mpl.rcParams['axes.facecolor'] = "#14161B"
-mpl.rcParams['figure.facecolor'] = '#08090B'
-mpl.rcParams['font.family'] = 'serif'
-mpl.rcParams['font.size'] = 12
-mpl.rcParams['axes.titlesize'] = 17
-mpl.rcParams['axes.labelsize'] = 14   
-mpl.rcParams['xtick.labelsize'] = 12
-mpl.rcParams['ytick.labelsize'] = 12
-mpl.rcParams['legend.fontsize'] = 12
-mpl.rcParams['figure.titlesize'] = 18 
-
-categorical_colors = [
+#colors
+categorical_colors_expanded = [
     "#003d5c",
-    "#31497e",
-    "#674f95",
+    "#ffa600",
     "#a14e9a",
-    "#d44c8d",
+    "#4aa03f",
     "#f9596f",
+    "#2a8fd6",
+    "#a3b800",
+    "#d44c8d",
+    "#00898a",
+    "#674f95",
     "#ff7a47",
-    "#ffa600"
+    "#31497e",
+    "#a85a2a",
 ]
 
+#code
 yearlyLaunches = pd.read_csv("space-objects/yearly-number-of-objects-launched-into-outer-space.csv")
-
 yearlyLaunches["Annual"] = yearlyLaunches["Annual number of objects launched into outer space"]
-
 yearlyLaunches = yearlyLaunches[yearlyLaunches["Code"].notna() & (yearlyLaunches["Code"] != "OWID_WRL")]
 
-wide = yearlyLaunches.pivot(index="Year", columns="Entity", values="Annual")
-wide = wide.fillna(0)
-wide = wide.cumsum()
-long = wide.reset_index().melt(id_vars="Year", var_name="Entity", value_name="Annual")
-long = long.sort_values("Year")
-yearlyLaunches = long
+wide = yearlyLaunches.pivot(index="Year", columns="Entity", values="Annual").fillna(0).cumsum()
+long = wide.reset_index().melt(id_vars="Year", var_name="Entity", value_name="Cumulative")
+long["Year"] = long["Year"].astype(int)
+yearlyLaunches = long.sort_values(["Year", "Entity"]).reset_index(drop=True)
 
-print(f'This data set containts {yearlyLaunches["Entity"].nunique()} unique values')
+total_launches = (
+    long.groupby("Entity")["Cumulative"]
+    .max()
+    .sort_values()
+    .reset_index(name="Total")
+)
 
-top_10_launchers = yearlyLaunches.groupby("Entity")["Annual"].sum()
+top_10_launchers = yearlyLaunches.groupby("Entity")["Cumulative"].max()
 top_10_launchers = top_10_launchers.sort_values(ascending=False).head(10)
 
 top_10_list = top_10_launchers.index.tolist()
-top_10_list
+years_sorted = sorted(yearlyLaunches["Year"].unique())
+yearlyLaunches_10 = (
+    yearlyLaunches[yearlyLaunches["Entity"].isin(top_10_list)]
+    .sort_values(["Year", "Entity"])
+    .reset_index(drop=True)
+)
 
-yearlyLaunches_10 = yearlyLaunches[yearlyLaunches["Entity"].isin(top_10_list)]
-
-fig2 = px.bar(yearlyLaunches_10, 
-            y="Entity", x="Annual",
-            animation_frame="Year", 
-            animation_group="Entity", 
-            hover_name="Entity",
-            color="Entity", 
-            color_discrete_sequence=categorical_colors, 
-            range_x=(1, yearlyLaunches_10["Annual"].max()+100),
-            height = 400,
-            width = 800,
-            labels={"Entity" : "Who's Launching", "Annual" : "Cumulative of Satellites Launched"},
-            log_x=True
-            )
+fig2 = px.bar(
+    yearlyLaunches_10,
+    y="Entity",
+    x="Cumulative",
+    animation_frame="Year",
+    animation_group="Entity",
+    hover_name="Entity",
+    color="Entity",
+    color_discrete_sequence=categorical_colors_expanded,
+    category_orders={"Year": years_sorted},
+    range_x=(0.8, yearlyLaunches_10["Cumulative"].max() + 100),
+    height=400,
+    width=800,
+    log_x=True,
+)
+for frame in fig2.frames:
+    yr = int(frame.name)
+    yr_order = (
+        yearlyLaunches_10[yearlyLaunches_10["Year"] == yr]
+        .sort_values("Cumulative", ascending=True)["Entity"]
+        .tolist()
+    )
+    frame.layout.yaxis = {"categoryorder": "array", "categoryarray": yr_order}
 
 fig2.update_layout(
-    title = dict(text="<b>Russia Recently Taken Over by US in Total Satellite Launches</b>",
-               x=0.05, font=dict(size=17)),
-    font = dict(family="serif", color = "#e1efe6"),
+    title=dict(
+        text="<b>US Recently Overtakes by Russia in Total Object Launches</b>",
+        x=0.05,
+        font=dict(size=17),
+    ),
+    font=dict(family="serif", color="#1f2933"),
     showlegend=False,
-    paper_bgcolor = "#08090B",
-    plot_bgcolor="#14161B",
-    yaxis=dict({"categoryorder" : "total ascending"}, anchor="free", shift=-20)
-    )
+    paper_bgcolor="#ffffff",
+    plot_bgcolor="#f3f5f8",
+    yaxis=dict(
+        categoryorder="array",
+        categoryarray=fig2.frames[0].layout.yaxis.categoryarray,
+        anchor="free",
+        shift=-20,
+    ),
+)
 
-for frame in fig2.frames:
-    frame.layout.yaxis = {"categoryorder" : "total ascending"}
+fig2.add_annotation(
+    text= "Source: Our World in Data, 'Annual number of objects launched into space' ",
+    x=-0.05,
+    y=-0.81,
+    font=dict(size=11, color="gray"),
+    xanchor='left',
+    showarrow=False,
+    xref="paper",
+    yref="paper"
+)
 
-fig2.update_yaxes(showgrid = False, gridcolor = "#08090B", showline=False, title_font=dict(style="italic"))
-fig2.update_xaxes(showgrid = True, gridcolor="#08090B", title_font=dict(style="italic"))
-
+fig2.update_yaxes(showgrid=False, title_text="<i>Who's Launching</i>")
+fig2.update_xaxes(showgrid=True, gridcolor="rgba(31, 41, 51, 0.10)", title_text="<i>Cumulative of Satellites Launched</i>")
 fig2.show()
 ```
 
-```{=html}
-<div id="orbit-sim" class="column-page">
-  <div id="os-stage" class="os-stage"></div>
-  <div id="os-loading" class="os-loading">Loading the orbit simulation…</div>
+<br>
+Among all countries that have launched a satellite—either individually or through a joint project— 50% have launched less than 52 satellites. Even more jarring, the upper quartile bound stops at 238 satellites. This bottom ⅔ of launching nations has put up 3,876 satellites into orbit. Thus, of the 20,434 active and inactive satellites currently in orbit, according to CelesTrak, 81% come from the same 27 countries. 
+<br>
 
-  <div class="os-header">
-    <div class="os-title">What 1 million more satellites would look like</div>
-    <p class="os-deck" id="os-scale"></p>
+```{python}
+#| echo: false
+#necessary imports
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+import requests
+import plotly.express as px
+import plotly.graph_objects as go
+import matplotlib as mpl
 
-    <div class="os-legend">
-      <button type="button" data-group="real" aria-pressed="true" title="Click to show or hide">
-        <i class="os-dot" style="--c:#6FB7D6"></i>Active Today<span class="os-n" id="os-n-real"></span>
-      </button>
-      <button type="button" data-group="debris" aria-pressed="true" title="Click to show or hide">
-        <i class="os-dot" style="--c:#DC8A9A"></i>Inactive/Debris<span class="os-n" id="os-n-debris"></span>
-      </button>
-      <button type="button" data-group="added" aria-pressed="true" title="Click to show or hide">
-        <i class="os-dot" style="--c:#E0B26F"></i>New Starlink Satellites<span class="os-n" id="os-n-added"></span>
-      </button>
-    </div>
-  </div>
+#code
+yearlyLaunches = pd.read_csv("space-objects/yearly-number-of-objects-launched-into-outer-space.csv")
+yearlyLaunches["Annual"] = yearlyLaunches["Annual number of objects launched into outer space"]
+yearlyLaunches = yearlyLaunches[yearlyLaunches["Code"].notna() & (yearlyLaunches["Code"] != "OWID_WRL")]
 
-  <div id="os-loading" class="os-loading">Loading the orbit simulation…</div>
-    <div class="os-zoom">
-    <button type="button" id="os-zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
-    <button type="button" id="os-zoom-out" aria-label="Zoom out" title="Zoom out">−</button>
-    <div class="os-hint">⌘ or Ctrl<br>+ scroll to zoom</div>
-  </div>
+wide = yearlyLaunches.pivot(index="Year", columns="Entity", values="Annual").fillna(0).cumsum()
+long = wide.reset_index().melt(id_vars="Year", var_name="Entity", value_name="Cumulative")
+long["Year"] = long["Year"].astype(int)
+yearlyLaunches = long.sort_values(["Year", "Entity"]).reset_index(drop=True)
 
-  <div class="os-panel">
-    <div class="os-readout">
-      <span class="os-count" id="os-count">16,567</span>
-      <span class="os-label">satellites shown</span>
-    </div>
+total_launches = (
+    long.groupby("Entity")["Cumulative"]
+    .max()
+    .sort_values()
+    .reset_index(name="Total")
+)
 
-    <input class="os-slider" id="os-slider" type="range" min="16567" max="1016567" step="1" value="16567"
-           aria-label="Number of new Starlink satellites added">
+import plotly.colors as colors
 
-    <div class="os-ticks">
-      <span class="os-tick first" style="left: 0%"><b>Today</b><br>16,567</span>
-      <span class="os-tick os-hide-sm" style="left: 10%"><b>+100k</b><br>by 2035</span>
-      <span class="os-tick" style="left: 50%"><b>+500k</b><br>by 2038</span>
-      <span class="os-tick last" style="left: 100%"><b>+1M</b><br>by 2040</span>
-    </div>
-  </div>
-</div>
+fig10 = px.violin(total_launches, x="Total", points = 'all', hover_name="Entity", color_discrete_sequence=["#f9596f"], box=True, labels={"Total": "Total Objects Launched,  All-Time"},)
+fig10.update_layout(
+    paper_bgcolor = "white",
+    plot_bgcolor="#f3f5f8",
+    title = dict(text="<b>50% Countries Fall Under 7 Total All-Time Launches</b>",
+                   x=0.05, font=dict(size=17)),
+    font = dict(family="serif", color = "#1f2933"),
+)
 
-<script type="module" src="orbit_simulation/main.js"></script>
+fig10.add_annotation(
+    text= "Source: Our World in Data, 'Annual number of objects launched into space' ",
+    x=0,
+    y=-0.25,
+    font=dict(size=11, color="gray"),
+    xanchor='left',
+    showarrow=False,
+    xref="paper",
+    yref="paper"
+)
+
+fig10.update_traces(meanline_visible=True)
+fig10.update_xaxes(showgrid=True, gridcolor="rgba(31, 41, 51, 0.10)", title_text="<i>Total Satellites Launched,  All-Time</i>")
+
+fig10.show()
 ```
+
+<br>
+In many ways, this data reflects an unfair advantage given that 86% of the world’s countries find themselves subjected to such a large monopoly in the space age. Part of this list of top launchers, however, are India and China, whose populations together make up ~35% of the world’s population. 
+
+```{python}
+#| echo: false
+#necessary imports
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+import requests
+import plotly.express as px
+import plotly.graph_objects as go
+import matplotlib as mpl
+
+#colors
+categorical_colors_expanded = [
+    "#003d5c",
+    "#ffa600",
+    "#a14e9a",
+    "#4aa03f",
+    "#f9596f",
+    "#2a8fd6",
+    "#a3b800",
+    "#d44c8d",
+    "#00898a",
+    "#674f95",
+    "#ff7a47",
+    "#31497e",
+    "#a85a2a",
+]
+#large launchers piece
+yearlyLaunches = pd.read_csv("space-objects/yearly-number-of-objects-launched-into-outer-space.csv")
+yearlyLaunches["Annual"] = yearlyLaunches["Annual number of objects launched into outer space"]
+yearlyLaunches = yearlyLaunches[yearlyLaunches["Code"].notna() & (yearlyLaunches["Code"] != "OWID_WRL")]
+
+wide = yearlyLaunches.pivot(index="Year", columns="Entity", values="Annual").fillna(0).cumsum()
+long = wide.reset_index().melt(id_vars="Year", var_name="Entity", value_name="Cumulative")
+long["Year"] = long["Year"].astype(int)
+yearlyLaunches = long.sort_values(["Year", "Entity"]).reset_index(drop=True)
+
+total_launches = (
+    long.groupby("Entity")["Cumulative"]
+    .max()
+    .sort_values()
+    .reset_index(name="Total")
+)
+
+large_launchers = total_launches[total_launches["Total"] > 55]
+
+#code
+country_pop = pd.read_csv("space-objects/country_pop.csv")
+
+world_pop = 8330668959 #from world population estimator
+
+filtered_country_pop = country_pop[country_pop["Country Name"].isin(large_launchers['Entity'])]
+
+filtered_country_pop["Share"] = filtered_country_pop["2025"]/8330668959 * 100
+
+filtered_country_pop = filtered_country_pop[["Country Name", "2025", "Share"]]
+
+large_launchers = large_launchers.rename(columns={"Entity" : "Country Name"})
+
+by_share = filtered_country_pop.merge(large_launchers[['Country Name', 'Total']], on='Country Name', how='left')
+
+by_share = by_share.rename(columns={"Total": "Total Objects"})
+total_objects = total_launches["Total"].sum()
+by_share["Total Objects Share"] = by_share["Total Objects"] / total_objects * 100
+
+fig11 = px.scatter(
+    by_share, 
+    x="Share", 
+    y="Total Objects Share",
+    color="Country Name", 
+    size="Total Objects", 
+    size_max=40, 
+    hover_name="Country Name", 
+    hover_data="2025",
+    color_discrete_sequence=categorical_colors_expanded
+)
+fig11.update_layout(
+    paper_bgcolor = "#ffffff",
+    plot_bgcolor="#f3f5f8",
+    title = dict(text="<b>Greatest Contributers to Global Pop. Under Contribute in All-Time Launches</b>",
+                   x=0.05, font=dict(size=17)),
+    font = dict(family="serif", color = "#1f2933"),
+)
+fig11.update_xaxes(showgrid=True, gridcolor="rgba(31, 41, 51, 0.10)", zerolinecolor="rgba(31, 41, 51, 0.25)", title_text="<i>Share of Global Population</i>")
+fig11.update_yaxes(showgrid=True, gridcolor="rgba(31, 41, 51, 0.10)", zerolinecolor="rgba(31, 41, 51, 0.25)", title_text="<i>Share of Total Objects in Orbit</i>")
+
+max_val = max(by_share["Share"].max(), by_share["Total Objects Share"].max())
+
+fig11.add_shape(
+    type="line",
+    x0=0, y0=0, x1=max_val, y1=max_val,
+    line=dict(color="#f9596f", width=2, dash="dash"),
+)
+fig11.add_annotation(
+    x=max_val * 0.82, y=max_val*1.01,
+    text="Over Contribute\nto Object Launches",
+    showarrow=False,
+    yshift=14,
+    font=dict(color="black"),
+)
+
+fig11.add_annotation(
+    x=max_val * 0.82, y=max_val*0.01,
+    text="Under Contribute\nto Object Launches",
+    showarrow=False,
+    yshift=14,
+    font=dict(color="black"),
+)
+
+fig11.add_annotation(
+    text= "Source: Our World in Data, 'Annual number of objects launched into space', World Population Review",
+    x=0,
+    y=-0.22,
+    font=dict(size=11, color="gray"),
+    xanchor='left',
+    showarrow=False,
+    xref="paper",
+    yref="paper"
+)
+
+fig11.show()
+```
+
+The Shift in launch frequency has only begun to climb in the past decade, skyrocketing to a new high as of last year. 
+<br>
+![Launches over Time major](space-objects/launches-over-time-big.svg)
+![Launches over time minors](space-objects/launches-over-time-minors.svg)
+<br>
+As 2026 comes to a close, we expect to see a decrease in overall launches since last January—but that doesn’t mean the world is slowing down. In fact, Low Earth Orbit (LEO) has been and remains one of the most coveted regions for space agencies and private contractors. 
+
+<br>
+![LEO Objects Dominate Launches](space-objects/LEO-share-of-launches.svg)
+<br>
+LEO orbit levels for satellites, rocket bodies, and space debris (among other objects)
+have consistently outranked Medium Earth Orbit (MEO), Geostationary Orbit (GEO), and Highly Elliptical Orbit (HEO) patterns throughout the decade. On average, LEO makes up ~65.7% of total launches per year. It also quantifies a staggering 82.3% of all launches since 1958. 
+<br>
+discussion of SpaceX Approval for 1,000,000 new starlink (as data centers)
+go through timing of how many expected by year x
+<br>
+
+```{=html}
+{{< include orbit_simulation/orbit-sim.html >}}
+```
+<br>
+From the surface, adding a million satellites to Earth’s orbit starts to make our future reality look eerily similar to the opening scene to Andrew Stanton’s Wall-E. Yet, with the new StarLink satellites set to be only around four meters in size, a visual representation truly accurate to their influence on LEO congestion your and my computer simply cannot represent. The results, then, 
 :::

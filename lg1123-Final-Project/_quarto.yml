@@ -4,11 +4,13 @@ project:
     - orbit_simulation/
 
 website:
-  title: "Earth's First Ring"
+  title: "Earth's Rings"
   navbar:
     left:
       - href: about.qmd
         text: About This Article
+      - href: appendix.qmd
+        text: Appendix
     background: '#14161B'
     foreground: '#E6EAF5'
 

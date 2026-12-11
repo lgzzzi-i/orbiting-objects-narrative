@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>space_objects_workbook – Earth's First Ring</title>
+<title>space_objects_workbook – Earth's Rings</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -73,7 +73,7 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
-    <span class="navbar-title">Earth’s First Ring</span>
+    <span class="navbar-title">Earth’s Rings</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -84,6 +84,10 @@ ul.task-list li input[type="checkbox"] {
   <li class="nav-item">
     <a class="nav-link" href="../about.html"> 
 <span class="menu-text">About This Article</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../appendix.html"> 
+<span class="menu-text">Appendix</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -114,6 +118,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#number-of-each-type-over-time" id="toc-number-of-each-type-over-time" class="nav-link" data-scroll-target="#number-of-each-type-over-time">Number of each type over time</a></li>
   <li><a href="#orbit-region" id="toc-orbit-region" class="nav-link" data-scroll-target="#orbit-region">Orbit Region</a></li>
   <li><a href="#basic-line-plot-of-total" id="toc-basic-line-plot-of-total" class="nav-link" data-scroll-target="#basic-line-plot-of-total">Basic Line Plot of Total</a></li>
+  <li><a href="#population-shares-and-satellite-shares" id="toc-population-shares-and-satellite-shares" class="nav-link" data-scroll-target="#population-shares-and-satellite-shares">Population Shares and Satellite Shares</a></li>
   </ul>
 </nav>
     </div>
@@ -1328,26 +1333,463 @@ Name: Operator, Length: 1493, dtype: str</code></pre>
 <section id="yearly-by-country" class="level1">
 <h1>Yearly By Country</h1>
 <p>This uses data from Our World in Data</p>
-<div id="5eb9d63e" class="cell" data-execution_count="40">
+<div id="5eb9d63e" class="cell" data-execution_count="48">
 <div class="cell-output cell-output-stdout">
 <pre><code>This data set containts 102 unique values</code></pre>
 </div>
 </div>
-<div id="ae95229f" class="cell" data-execution_count="41">
-<div class="cell-output cell-output-display" data-execution_count="41">
-<pre><code>['Russia',
- 'United States',
- 'China',
- 'Japan',
- 'United Kingdom',
- 'France',
- 'Germany',
- 'India',
- 'Canada',
- 'Italy']</code></pre>
+<div id="270f5584" class="cell">
+<div class="cell-output cell-output-display" data-execution_count="49">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Entity</th>
+<th data-quarto-table-cell-role="th">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>Latvia</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>Laos</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>Ghana</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>Oman</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>Croatia</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">5</th>
+<td>Costa Rica</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">6</th>
+<td>Guatemala</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">7</th>
+<td>Senegal</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">8</th>
+<td>Ireland</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">9</th>
+<td>Solomon Islands</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">10</th>
+<td>Sri Lanka</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">11</th>
+<td>Paraguay</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">12</th>
+<td>Botswana</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">13</th>
+<td>Bhutan</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">14</th>
+<td>Tunisia</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">15</th>
+<td>Turkmenistan</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">16</th>
+<td>Monaco</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">17</th>
+<td>Bahrain</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">18</th>
+<td>Moldova</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">19</th>
+<td>Mauritius</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">20</th>
+<td>Uganda</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">21</th>
+<td>Jordan</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">22</th>
+<td>Kuwait</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">23</th>
+<td>Bolivia</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">24</th>
+<td>Ethiopia</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">25</th>
+<td>Nepal</td>
+<td>2.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">26</th>
+<td>Kenya</td>
+<td>2.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">27</th>
+<td>Papua New Guinea</td>
+<td>2.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">28</th>
+<td>Zimbabwe</td>
+<td>2.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">29</th>
+<td>Djibouti</td>
+<td>2.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">30</th>
+<td>Angola</td>
+<td>2.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">31</th>
+<td>Qatar</td>
+<td>2.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">32</th>
+<td>Romania</td>
+<td>2.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">33</th>
+<td>Armenia</td>
+<td>2.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">34</th>
+<td>Bangladesh</td>
+<td>2.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">35</th>
+<td>Ecuador</td>
+<td>3.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">36</th>
+<td>Colombia</td>
+<td>3.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">37</th>
+<td>North Korea</td>
+<td>3.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">38</th>
+<td>Slovenia</td>
+<td>3.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">39</th>
+<td>Venezuela</td>
+<td>4.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">40</th>
+<td>Austria</td>
+<td>4.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">41</th>
+<td>Peru</td>
+<td>4.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">42</th>
+<td>Estonia</td>
+<td>4.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">43</th>
+<td>Slovakia</td>
+<td>4.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">44</th>
+<td>Nigeria</td>
+<td>4.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">45</th>
+<td>Azerbaijan</td>
+<td>4.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">46</th>
+<td>Portugal</td>
+<td>5.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">47</th>
+<td>Morocco</td>
+<td>5.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">48</th>
+<td>Vietnam</td>
+<td>6.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">49</th>
+<td>Algeria</td>
+<td>6.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">50</th>
+<td>Belarus</td>
+<td>6.0</td>
+</tr>
+</tbody>
+</table>
+
 </div>
 </div>
-<div id="4c64accd" class="cell" data-execution_count="130">
+</div>
+<div id="6ca6d126" class="cell" data-execution_count="50">
+<div class="cell-output cell-output-display" data-execution_count="50">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Entity</th>
+<th data-quarto-table-cell-role="th">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>Latvia</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>Laos</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>Ghana</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>Oman</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>Croatia</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">...</th>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">82</th>
+<td>Belgium</td>
+<td>44.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">83</th>
+<td>Finland</td>
+<td>48.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">84</th>
+<td>Brazil</td>
+<td>48.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">85</th>
+<td>Turkey</td>
+<td>52.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">86</th>
+<td>Uruguay</td>
+<td>53.0</td>
+</tr>
+</tbody>
+</table>
+
+<p>87 rows × 2 columns</p>
+</div>
+</div>
+</div>
+<div id="519420b2" class="cell" data-execution_count="51">
+<div class="cell-output cell-output-display" data-execution_count="51">
+<pre><code>911.0</code></pre>
+</div>
+</div>
+<div id="6e512e27" class="cell" data-execution_count="52">
+<div class="cell-output cell-output-display" data-execution_count="52">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Entity</th>
+<th data-quarto-table-cell-role="th">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">88</th>
+<td>Australia</td>
+<td>68.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">89</th>
+<td>Spain</td>
+<td>86.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">90</th>
+<td>South Korea</td>
+<td>90.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">91</th>
+<td>Luxembourg</td>
+<td>109.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">92</th>
+<td>Canada</td>
+<td>118.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">93</th>
+<td>Italy</td>
+<td>128.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">94</th>
+<td>Germany</td>
+<td>158.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">95</th>
+<td>India</td>
+<td>163.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">96</th>
+<td>France</td>
+<td>200.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">97</th>
+<td>Japan</td>
+<td>384.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">98</th>
+<td>United Kingdom</td>
+<td>807.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">99</th>
+<td>China</td>
+<td>1759.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">100</th>
+<td>Russia</td>
+<td>3914.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">101</th>
+<td>United States</td>
+<td>15677.0</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="9a6aaa7a" class="cell" data-execution_count="177">
+<div class="cell-output cell-output-display">
+<pre><code>Unable to display output for mime type(s): application/vnd.plotly.v1+json</code></pre>
+</div>
+</div>
+<div id="4c64accd" class="cell">
 <div class="cell-output cell-output-display">
 <pre><code>Unable to display output for mime type(s): application/vnd.plotly.v1+json</code></pre>
 </div>
@@ -1652,7 +2094,7 @@ Name: count, dtype: int64</code></pre>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="space_objects_workbook_files/figure-html/cell-46-output-1.png" class="img-fluid figure-img"></p>
+<p><img src="space_objects_workbook_files/figure-html/cell-50-output-1.png" class="img-fluid figure-img"></p>
 </figure>
 </div>
 </div>
@@ -1705,7 +2147,7 @@ Name: count, dtype: int64</code></pre>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="space_objects_workbook_files/figure-html/cell-49-output-4.png" class="img-fluid figure-img"></p>
+<p><img src="space_objects_workbook_files/figure-html/cell-53-output-4.png" class="img-fluid figure-img"></p>
 </figure>
 </div>
 </div>
@@ -1736,7 +2178,7 @@ Name: count, dtype: int64</code></pre>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="space_objects_workbook_files/figure-html/cell-52-output-2.png" class="img-fluid figure-img"></p>
+<p><img src="space_objects_workbook_files/figure-html/cell-56-output-2.png" class="img-fluid figure-img"></p>
 </figure>
 </div>
 </div>
@@ -1744,8 +2186,8 @@ Name: count, dtype: int64</code></pre>
 </section>
 <section id="number-of-each-type-over-time" class="level1">
 <h1>Number of each type over time</h1>
-<div id="bca0b73b" class="cell" data-execution_count="386">
-<div class="cell-output cell-output-display" data-execution_count="386">
+<div id="bca0b73b" class="cell" data-execution_count="154">
+<div class="cell-output cell-output-display" data-execution_count="154">
 <div>
 
 
@@ -1767,6 +2209,7 @@ Name: count, dtype: int64</code></pre>
 <th data-quarto-table-cell-role="th">launchSite</th>
 <th data-quarto-table-cell-role="th">intlDesignator</th>
 <th data-quarto-table-cell-role="th">status</th>
+<th data-quarto-table-cell-role="th">launchYear</th>
 </tr>
 </thead>
 <tbody>
@@ -1786,6 +2229,7 @@ Name: count, dtype: int64</code></pre>
 <td>AFETR</td>
 <td>1958-002B</td>
 <td>NaN</td>
+<td>1958</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">1</th>
@@ -1803,6 +2247,7 @@ Name: count, dtype: int64</code></pre>
 <td>AFETR</td>
 <td>1959-001A</td>
 <td>NaN</td>
+<td>1959</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">2</th>
@@ -1820,6 +2265,7 @@ Name: count, dtype: int64</code></pre>
 <td>AFETR</td>
 <td>1959-001B</td>
 <td>NaN</td>
+<td>1959</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">3</th>
@@ -1837,6 +2283,7 @@ Name: count, dtype: int64</code></pre>
 <td>AFETR</td>
 <td>1958-002A</td>
 <td>NaN</td>
+<td>1958</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">4</th>
@@ -1854,9 +2301,11 @@ Name: count, dtype: int64</code></pre>
 <td>AFETR</td>
 <td>1959-007A</td>
 <td>NaN</td>
+<td>1959</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">...</th>
+<td>...</td>
 <td>...</td>
 <td>...</td>
 <td>...</td>
@@ -1888,6 +2337,7 @@ Name: count, dtype: int64</code></pre>
 <td>TAISC</td>
 <td>2026-270A</td>
 <td>+</td>
+<td>2026</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">35281</th>
@@ -1905,6 +2355,7 @@ Name: count, dtype: int64</code></pre>
 <td>TAISC</td>
 <td>2026-270B</td>
 <td>+</td>
+<td>2026</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">35282</th>
@@ -1922,6 +2373,7 @@ Name: count, dtype: int64</code></pre>
 <td>TAISC</td>
 <td>2026-270C</td>
 <td>+</td>
+<td>2026</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">35283</th>
@@ -1939,6 +2391,7 @@ Name: count, dtype: int64</code></pre>
 <td>TAISC</td>
 <td>2026-270D</td>
 <td>+</td>
+<td>2026</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">35284</th>
@@ -1956,16 +2409,17 @@ Name: count, dtype: int64</code></pre>
 <td>TAISC</td>
 <td>2026-270E</td>
 <td>NaN</td>
+<td>2026</td>
 </tr>
 </tbody>
 </table>
 
-<p>32975 rows × 14 columns</p>
+<p>32975 rows × 15 columns</p>
 </div>
 </div>
 </div>
-<div id="a8e7f42f" class="cell" data-execution_count="387">
-<div class="cell-output cell-output-display" data-execution_count="387">
+<div id="a8e7f42f" class="cell" data-execution_count="78">
+<div class="cell-output cell-output-display" data-execution_count="78">
 <div>
 
 
@@ -2035,24 +2489,24 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 </div>
-<div id="71b5bb93" class="cell" data-execution_count="388">
+<div id="71b5bb93" class="cell" data-execution_count="80">
 <div class="cell-output cell-output-stdout">
 <pre><code>Average of yearly LEO shares: 65.7%
 LEO share of all launches:    82.3%</code></pre>
 </div>
 </div>
-<div id="175e35aa" class="cell" data-execution_count="390">
-<div class="cell-output cell-output-display" data-execution_count="390">
+<div id="175e35aa" class="cell" data-execution_count="82">
+<div class="cell-output cell-output-display" data-execution_count="82">
 <pre><code>np.int32(2026)</code></pre>
 </div>
 </div>
-<div id="3639cc74" class="cell" data-execution_count="391">
-<div class="cell-output cell-output-display" data-execution_count="391">
+<div id="3639cc74" class="cell" data-execution_count="83">
+<div class="cell-output cell-output-display" data-execution_count="83">
 <pre><code>np.int32(1958)</code></pre>
 </div>
 </div>
-<div id="0d61d3cd" class="cell" data-execution_count="392">
-<div class="cell-output cell-output-display" data-execution_count="392">
+<div id="0d61d3cd" class="cell" data-execution_count="84">
+<div class="cell-output cell-output-display" data-execution_count="84">
 <pre><code>array([1958, 1959, 1960, 1961, 1962, 1963, 1964, 1965, 1966, 1967, 1968,
        1969, 1970, 1971, 1972, 1973, 1974, 1975, 1976, 1977, 1978, 1979,
        1980, 1981, 1982, 1983, 1984, 1985, 1986, 1987, 1988, 1989, 1990,
@@ -2062,11 +2516,11 @@ LEO share of all launches:    82.3%</code></pre>
        2024, 2025, 2026], dtype=int32)</code></pre>
 </div>
 </div>
-<div id="35f285fb" class="cell" data-execution_count="442">
+<div id="35f285fb" class="cell" data-execution_count="192">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="space_objects_workbook_files/figure-html/cell-62-output-1.png" class="img-fluid figure-img"></p>
+<p><img src="space_objects_workbook_files/figure-html/cell-66-output-1.png" class="img-fluid figure-img"></p>
 </figure>
 </div>
 </div>
@@ -2078,7 +2532,7 @@ LEO share of all launches:    82.3%</code></pre>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="space_objects_workbook_files/figure-html/cell-63-output-1.png" class="img-fluid figure-img"></p>
+<p><img src="space_objects_workbook_files/figure-html/cell-67-output-1.png" class="img-fluid figure-img"></p>
 </figure>
 </div>
 </div>
@@ -2087,8 +2541,8 @@ LEO share of all launches:    82.3%</code></pre>
 <section id="basic-line-plot-of-total" class="level1">
 <h1>Basic Line Plot of Total</h1>
 <p>The data used for these graphs come from Our World in Data, because despite only covering items up until 2025, it doesn’t include debris. Removing debris from the objects_orbit data set would prove too complicated because it relies heavily on historical knowledge of efforts by governments to descroty their satellites or stations that result in debris — some of which often went uncounted.</p>
-<div id="ac7cdf0e" class="cell">
-<div class="cell-output cell-output-display" data-execution_count="396">
+<div id="ac7cdf0e" class="cell" data-execution_count="87">
+<div class="cell-output cell-output-display" data-execution_count="87">
 <div>
 
 
@@ -2163,8 +2617,8 @@ LEO share of all launches:    82.3%</code></pre>
 </div>
 </div>
 </div>
-<div id="d5663ea3" class="cell" data-execution_count="408">
-<div class="cell-output cell-output-display" data-execution_count="408">
+<div id="d5663ea3" class="cell" data-execution_count="88">
+<div class="cell-output cell-output-display" data-execution_count="88">
 <div>
 
 
@@ -2239,13 +2693,13 @@ LEO share of all launches:    82.3%</code></pre>
 </div>
 </div>
 </div>
-<div id="68fd6a82" class="cell" data-execution_count="409">
+<div id="68fd6a82" class="cell" data-execution_count="89">
 <div class="cell-output cell-output-stdout">
 <pre><code>125.7
 7542</code></pre>
 </div>
 </div>
-<div id="b34bddf1" class="cell" data-execution_count="410">
+<div id="b34bddf1" class="cell" data-execution_count="90">
 <div class="cell-output cell-output-stdout">
 <pre><code>1754.4
 17544</code></pre>
@@ -2256,30 +2710,459 @@ LEO share of all launches:    82.3%</code></pre>
 <pre><code>np.float64(13.957040572792364)</code></pre>
 </div>
 </div>
-<div id="f1e18fe8" class="cell" data-execution_count="444">
+<div id="f1e18fe8" class="cell" data-execution_count="196">
 <div class="cell-output cell-output-stderr">
-<pre><code>/var/folders/v1/hryn5p353mzgt1vxf4q_fckh0000gn/T/ipykernel_83924/3760817112.py:22: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre><code>/var/folders/v1/hryn5p353mzgt1vxf4q_fckh0000gn/T/ipykernel_26811/3915265454.py:29: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   fig8.show()</code></pre>
 </div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="space_objects_workbook_files/figure-html/cell-69-output-2.png" class="img-fluid figure-img"></p>
+<p><img src="space_objects_workbook_files/figure-html/cell-73-output-2.png" class="img-fluid figure-img"></p>
 </figure>
 </div>
 </div>
 </div>
-<div id="9c9e7c0b" class="cell" data-execution_count="453">
+<div id="9c9e7c0b" class="cell" data-execution_count="197">
 <div class="cell-output cell-output-stderr">
-<pre><code>/var/folders/v1/hryn5p353mzgt1vxf4q_fckh0000gn/T/ipykernel_83924/4236391807.py:52: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre><code>/var/folders/v1/hryn5p353mzgt1vxf4q_fckh0000gn/T/ipykernel_26811/1375952091.py:59: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   fig9.show()</code></pre>
 </div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="space_objects_workbook_files/figure-html/cell-70-output-2.png" class="img-fluid figure-img"></p>
+<p><img src="space_objects_workbook_files/figure-html/cell-74-output-2.png" class="img-fluid figure-img"></p>
 </figure>
 </div>
+</div>
+</div>
+</section>
+<section id="population-shares-and-satellite-shares" class="level1">
+<h1>Population Shares and Satellite Shares</h1>
+<div id="a90fe26e" class="cell" data-execution_count="27">
+<div class="cell-output cell-output-stdout">
+<pre><code>&lt;class 'pandas.DataFrame'&gt;
+RangeIndex: 266 entries, 0 to 265
+Data columns (total 71 columns):
+ #   Column          Non-Null Count  Dtype  
+---  ------          --------------  -----  
+ 0   Country Name    266 non-null    str    
+ 1   Country Code    266 non-null    str    
+ 2   Indicator Name  266 non-null    str    
+ 3   Indicator Code  266 non-null    str    
+ 4   1960            264 non-null    float64
+ 5   1961            264 non-null    float64
+ 6   1962            264 non-null    float64
+ 7   1963            264 non-null    float64
+ 8   1964            264 non-null    float64
+ 9   1965            264 non-null    float64
+ 10  1966            264 non-null    float64
+ 11  1967            264 non-null    float64
+ 12  1968            264 non-null    float64
+ 13  1969            264 non-null    float64
+ 14  1970            264 non-null    float64
+ 15  1971            264 non-null    float64
+ 16  1972            264 non-null    float64
+ 17  1973            264 non-null    float64
+ 18  1974            264 non-null    float64
+ 19  1975            264 non-null    float64
+ 20  1976            264 non-null    float64
+ 21  1977            264 non-null    float64
+ 22  1978            264 non-null    float64
+ 23  1979            264 non-null    float64
+ 24  1980            264 non-null    float64
+ 25  1981            264 non-null    float64
+ 26  1982            264 non-null    float64
+ 27  1983            264 non-null    float64
+ 28  1984            264 non-null    float64
+ 29  1985            264 non-null    float64
+ 30  1986            264 non-null    float64
+ 31  1987            264 non-null    float64
+ 32  1988            264 non-null    float64
+ 33  1989            264 non-null    float64
+ 34  1990            265 non-null    float64
+ 35  1991            265 non-null    float64
+ 36  1992            265 non-null    float64
+ 37  1993            265 non-null    float64
+ 38  1994            265 non-null    float64
+ 39  1995            265 non-null    float64
+ 40  1996            265 non-null    float64
+ 41  1997            265 non-null    float64
+ 42  1998            265 non-null    float64
+ 43  1999            265 non-null    float64
+ 44  2000            265 non-null    float64
+ 45  2001            265 non-null    float64
+ 46  2002            265 non-null    float64
+ 47  2003            265 non-null    float64
+ 48  2004            265 non-null    float64
+ 49  2005            265 non-null    float64
+ 50  2006            265 non-null    float64
+ 51  2007            265 non-null    float64
+ 52  2008            265 non-null    float64
+ 53  2009            265 non-null    float64
+ 54  2010            265 non-null    float64
+ 55  2011            265 non-null    float64
+ 56  2012            265 non-null    float64
+ 57  2013            265 non-null    float64
+ 58  2014            265 non-null    float64
+ 59  2015            265 non-null    float64
+ 60  2016            265 non-null    float64
+ 61  2017            265 non-null    float64
+ 62  2018            265 non-null    float64
+ 63  2019            265 non-null    float64
+ 64  2020            265 non-null    float64
+ 65  2021            265 non-null    float64
+ 66  2022            265 non-null    float64
+ 67  2023            265 non-null    float64
+ 68  2024            265 non-null    float64
+ 69  2025            265 non-null    float64
+ 70  Unnamed: 70     0 non-null      float64
+dtypes: float64(67), str(4)
+memory usage: 159.0 KB</code></pre>
+</div>
+</div>
+<div id="d5ad4bbf" class="cell" data-execution_count="32">
+<div class="cell-output cell-output-display" data-execution_count="32">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Country Name</th>
+<th data-quarto-table-cell-role="th">2025</th>
+<th data-quarto-table-cell-role="th">Share</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">13</th>
+<td>Australia</td>
+<td>2.761441e+07</td>
+<td>0.331479</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">35</th>
+<td>Canada</td>
+<td>4.165165e+07</td>
+<td>0.499980</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">40</th>
+<td>China</td>
+<td>1.406585e+09</td>
+<td>16.884418</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">55</th>
+<td>Germany</td>
+<td>8.349125e+07</td>
+<td>1.002215</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">70</th>
+<td>Spain</td>
+<td>4.935514e+07</td>
+<td>0.592451</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">77</th>
+<td>France</td>
+<td>6.872034e+07</td>
+<td>0.824908</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">81</th>
+<td>United Kingdom</td>
+<td>6.948700e+07</td>
+<td>0.834111</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">109</th>
+<td>India</td>
+<td>1.463866e+09</td>
+<td>17.572005</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">116</th>
+<td>Italy</td>
+<td>5.891566e+07</td>
+<td>0.707214</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">119</th>
+<td>Japan</td>
+<td>1.233667e+08</td>
+<td>1.480874</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">144</th>
+<td>Luxembourg</td>
+<td>6.869700e+05</td>
+<td>0.008246</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">202</th>
+<td>Russia</td>
+<td>1.435133e+08</td>
+<td>1.722711</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">251</th>
+<td>United States</td>
+<td>3.417849e+08</td>
+<td>4.102730</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="e177d56d" class="cell" data-execution_count="33">
+<div class="cell-output cell-output-display" data-execution_count="33">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Country Name</th>
+<th data-quarto-table-cell-role="th">2025</th>
+<th data-quarto-table-cell-role="th">Share</th>
+<th data-quarto-table-cell-role="th">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>Australia</td>
+<td>2.761441e+07</td>
+<td>0.331479</td>
+<td>68.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>Canada</td>
+<td>4.165165e+07</td>
+<td>0.499980</td>
+<td>118.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>China</td>
+<td>1.406585e+09</td>
+<td>16.884418</td>
+<td>1759.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>Germany</td>
+<td>8.349125e+07</td>
+<td>1.002215</td>
+<td>158.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>Spain</td>
+<td>4.935514e+07</td>
+<td>0.592451</td>
+<td>86.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">5</th>
+<td>France</td>
+<td>6.872034e+07</td>
+<td>0.824908</td>
+<td>200.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">6</th>
+<td>United Kingdom</td>
+<td>6.948700e+07</td>
+<td>0.834111</td>
+<td>807.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">7</th>
+<td>India</td>
+<td>1.463866e+09</td>
+<td>17.572005</td>
+<td>163.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">8</th>
+<td>Italy</td>
+<td>5.891566e+07</td>
+<td>0.707214</td>
+<td>128.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">9</th>
+<td>Japan</td>
+<td>1.233667e+08</td>
+<td>1.480874</td>
+<td>384.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">10</th>
+<td>Luxembourg</td>
+<td>6.869700e+05</td>
+<td>0.008246</td>
+<td>109.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">11</th>
+<td>Russia</td>
+<td>1.435133e+08</td>
+<td>1.722711</td>
+<td>3914.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">12</th>
+<td>United States</td>
+<td>3.417849e+08</td>
+<td>4.102730</td>
+<td>15677.0</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="6a8cda98" class="cell" data-execution_count="34">
+<div class="cell-output cell-output-display" data-execution_count="34">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Country Name</th>
+<th data-quarto-table-cell-role="th">2025</th>
+<th data-quarto-table-cell-role="th">Share</th>
+<th data-quarto-table-cell-role="th">Total Objects</th>
+<th data-quarto-table-cell-role="th">Total Objects Share</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>Australia</td>
+<td>2.761441e+07</td>
+<td>0.331479</td>
+<td>68.0</td>
+<td>0.276120</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>Canada</td>
+<td>4.165165e+07</td>
+<td>0.499980</td>
+<td>118.0</td>
+<td>0.479149</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>China</td>
+<td>1.406585e+09</td>
+<td>16.884418</td>
+<td>1759.0</td>
+<td>7.142567</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>Germany</td>
+<td>8.349125e+07</td>
+<td>1.002215</td>
+<td>158.0</td>
+<td>0.641572</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>Spain</td>
+<td>4.935514e+07</td>
+<td>0.592451</td>
+<td>86.0</td>
+<td>0.349210</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">5</th>
+<td>France</td>
+<td>6.872034e+07</td>
+<td>0.824908</td>
+<td>200.0</td>
+<td>0.812117</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">6</th>
+<td>United Kingdom</td>
+<td>6.948700e+07</td>
+<td>0.834111</td>
+<td>807.0</td>
+<td>3.276891</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">7</th>
+<td>India</td>
+<td>1.463866e+09</td>
+<td>17.572005</td>
+<td>163.0</td>
+<td>0.661875</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">8</th>
+<td>Italy</td>
+<td>5.891566e+07</td>
+<td>0.707214</td>
+<td>128.0</td>
+<td>0.519755</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">9</th>
+<td>Japan</td>
+<td>1.233667e+08</td>
+<td>1.480874</td>
+<td>384.0</td>
+<td>1.559264</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">10</th>
+<td>Luxembourg</td>
+<td>6.869700e+05</td>
+<td>0.008246</td>
+<td>109.0</td>
+<td>0.442604</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">11</th>
+<td>Russia</td>
+<td>1.435133e+08</td>
+<td>1.722711</td>
+<td>3914.0</td>
+<td>15.893125</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">12</th>
+<td>United States</td>
+<td>3.417849e+08</td>
+<td>4.102730</td>
+<td>15677.0</td>
+<td>63.657774</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="f5434a4f" class="cell" data-execution_count="206">
+<div class="cell-output cell-output-display">
+<pre><code>Unable to display output for mime type(s): application/vnd.plotly.v1+json</code></pre>
 </div>
 </div>
 
