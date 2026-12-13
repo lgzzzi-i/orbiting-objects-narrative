@@ -13,13 +13,13 @@ a {
 }
 
 p {
-  font-size: 1.15rem;
   color: black;
   font-family:Georgia, 'Times New Roman', Times, serif;
-   max-width: 60ch;
+  max-width: 65ch;
+  font-size: 1.25rem;
 }
 
-.centered {
+/* .centered {
   text-align: center;
 }
 
@@ -29,4 +29,4 @@ p {
   max-width: 100%;
   margin: 0 auto;
   height: auto; 
-}
+} */

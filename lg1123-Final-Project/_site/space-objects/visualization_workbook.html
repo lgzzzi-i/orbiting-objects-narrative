@@ -1,0 +1,2393 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Notebook Setup – Earth’s Rings</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-f7f09f93a1fa6c75e9b878969b75018c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Earth’s Rings</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">About This Article</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../appendix.html"> 
+<span class="menu-text">Appendix</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#yearly-by-country" id="toc-yearly-by-country" class="nav-link active" data-scroll-target="#yearly-by-country">Yearly By Country</a></li>
+  <li><a href="#fetching-current-objects-in-orbit-data" id="toc-fetching-current-objects-in-orbit-data" class="nav-link" data-scroll-target="#fetching-current-objects-in-orbit-data">Fetching current objects in orbit data</a></li>
+  <li><a href="#number-of-each-type-over-time" id="toc-number-of-each-type-over-time" class="nav-link" data-scroll-target="#number-of-each-type-over-time">Number of each type over time</a></li>
+  <li><a href="#basic-line-plot-of-total" id="toc-basic-line-plot-of-total" class="nav-link" data-scroll-target="#basic-line-plot-of-total">Basic Line Plot of Total</a></li>
+  <li><a href="#population-shares-and-satellite-shares" id="toc-population-shares-and-satellite-shares" class="nav-link" data-scroll-target="#population-shares-and-satellite-shares">Population Shares and Satellite Shares</a></li>
+  <li><a href="#ai-collaboration-for-javascript-visualization" id="toc-ai-collaboration-for-javascript-visualization" class="nav-link" data-scroll-target="#ai-collaboration-for-javascript-visualization">AI Collaboration for JavaScript Visualization</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Notebook Setup</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="yearly-by-country" class="level1">
+<h1>Yearly By Country</h1>
+<p>United Nations Office for Outer Space Affairs (2026) – with major processing by Our World in Data</p>
+<div id="5eb9d63e" class="cell" data-execution_count="5">
+<div class="cell-output cell-output-stdout">
+<pre><code>This data set containts 102 unique values</code></pre>
+</div>
+</div>
+<div id="270f5584" class="cell" data-execution_count="6">
+<div class="cell-output cell-output-display" data-execution_count="6">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Entity</th>
+<th data-quarto-table-cell-role="th">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>Latvia</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>Laos</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>Ghana</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>Oman</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>Croatia</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">5</th>
+<td>Costa Rica</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">6</th>
+<td>Guatemala</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">7</th>
+<td>Senegal</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">8</th>
+<td>Ireland</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">9</th>
+<td>Solomon Islands</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">10</th>
+<td>Sri Lanka</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">11</th>
+<td>Paraguay</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">12</th>
+<td>Botswana</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">13</th>
+<td>Bhutan</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">14</th>
+<td>Tunisia</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">15</th>
+<td>Turkmenistan</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">16</th>
+<td>Monaco</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">17</th>
+<td>Bahrain</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">18</th>
+<td>Moldova</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">19</th>
+<td>Mauritius</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">20</th>
+<td>Uganda</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">21</th>
+<td>Jordan</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">22</th>
+<td>Kuwait</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">23</th>
+<td>Bolivia</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">24</th>
+<td>Ethiopia</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">25</th>
+<td>Nepal</td>
+<td>2.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">26</th>
+<td>Kenya</td>
+<td>2.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">27</th>
+<td>Papua New Guinea</td>
+<td>2.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">28</th>
+<td>Zimbabwe</td>
+<td>2.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">29</th>
+<td>Djibouti</td>
+<td>2.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">30</th>
+<td>Angola</td>
+<td>2.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">31</th>
+<td>Qatar</td>
+<td>2.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">32</th>
+<td>Romania</td>
+<td>2.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">33</th>
+<td>Armenia</td>
+<td>2.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">34</th>
+<td>Bangladesh</td>
+<td>2.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">35</th>
+<td>Ecuador</td>
+<td>3.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">36</th>
+<td>Colombia</td>
+<td>3.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">37</th>
+<td>North Korea</td>
+<td>3.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">38</th>
+<td>Slovenia</td>
+<td>3.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">39</th>
+<td>Venezuela</td>
+<td>4.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">40</th>
+<td>Austria</td>
+<td>4.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">41</th>
+<td>Peru</td>
+<td>4.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">42</th>
+<td>Estonia</td>
+<td>4.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">43</th>
+<td>Slovakia</td>
+<td>4.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">44</th>
+<td>Nigeria</td>
+<td>4.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">45</th>
+<td>Azerbaijan</td>
+<td>4.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">46</th>
+<td>Portugal</td>
+<td>5.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">47</th>
+<td>Morocco</td>
+<td>5.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">48</th>
+<td>Vietnam</td>
+<td>6.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">49</th>
+<td>Algeria</td>
+<td>6.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">50</th>
+<td>Belarus</td>
+<td>6.0</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="4b35d3e6" class="cell" data-execution_count="7">
+<div class="cell-output cell-output-display" data-execution_count="7">
+<pre><code>np.float64(24627.0)</code></pre>
+</div>
+</div>
+<div id="6ca6d126" class="cell" data-execution_count="8">
+<div class="cell-output cell-output-display" data-execution_count="8">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Entity</th>
+<th data-quarto-table-cell-role="th">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>Latvia</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>Laos</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>Ghana</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>Oman</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>Croatia</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">...</th>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">71</th>
+<td>Sweden</td>
+<td>21.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">72</th>
+<td>Argentina</td>
+<td>22.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">73</th>
+<td>Switzerland</td>
+<td>24.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">74</th>
+<td>Iran</td>
+<td>24.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">75</th>
+<td>Indonesia</td>
+<td>25.0</td>
+</tr>
+</tbody>
+</table>
+
+<p>76 rows × 2 columns</p>
+</div>
+</div>
+</div>
+<div id="519420b2" class="cell" data-execution_count="9">
+<div class="cell-output cell-output-display" data-execution_count="9">
+<pre><code>481.0</code></pre>
+</div>
+</div>
+<div id="6e512e27" class="cell" data-execution_count="10">
+<div class="cell-output cell-output-display" data-execution_count="10">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Entity</th>
+<th data-quarto-table-cell-role="th">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">88</th>
+<td>Australia</td>
+<td>68.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">89</th>
+<td>Spain</td>
+<td>86.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">90</th>
+<td>South Korea</td>
+<td>90.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">91</th>
+<td>Luxembourg</td>
+<td>109.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">92</th>
+<td>Canada</td>
+<td>118.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">93</th>
+<td>Italy</td>
+<td>128.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">94</th>
+<td>Germany</td>
+<td>158.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">95</th>
+<td>India</td>
+<td>163.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">96</th>
+<td>France</td>
+<td>200.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">97</th>
+<td>Japan</td>
+<td>384.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">98</th>
+<td>United Kingdom</td>
+<td>807.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">99</th>
+<td>China</td>
+<td>1759.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">100</th>
+<td>Russia</td>
+<td>3914.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">101</th>
+<td>United States</td>
+<td>15677.0</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="6e398763" class="cell" data-execution_count="11">
+<div class="cell-output cell-output-display" data-execution_count="11">
+<pre><code>np.float64(23661.0)</code></pre>
+</div>
+</div>
+<div id="9a6aaa7a" class="cell" data-execution_count="13">
+<div class="cell-output cell-output-display">
+<pre><code>Unable to display output for mime type(s): application/vnd.plotly.v1+json</code></pre>
+</div>
+</div>
+<div id="4c64accd" class="cell" data-execution_count="18">
+<div class="cell-output cell-output-display">
+<pre><code>Unable to display output for mime type(s): application/vnd.plotly.v1+json</code></pre>
+</div>
+</div>
+</section>
+<section id="fetching-current-objects-in-orbit-data" class="level1">
+<h1>Fetching current objects in orbit data</h1>
+<p>This data comes from a website that has already cleaned data directly from CelesTrack. I coded the data-fetching section with the help of AI.</p>
+<div id="0750d525" class="cell" data-execution_count="19">
+<div class="cell-output cell-output-stdout">
+<pre><code>200</code></pre>
+</div>
+</div>
+<div id="d10e5391" class="cell" data-execution_count="4">
+<div class="cell-output cell-output-stdout">
+<pre><code>False</code></pre>
+</div>
+</div>
+<div id="f2d3253e" class="cell" data-execution_count="7">
+<div class="cell-output cell-output-stdout">
+<pre><code>200
+dict_keys(['objects', 'total', 'page', 'pageSize'])
+50</code></pre>
+</div>
+</div>
+<div id="a3703fd5" class="cell" data-execution_count="8">
+<div class="cell-output cell-output-stdout">
+<pre><code>200
+dict_keys(['objects', 'total', 'page', 'pageSize'])
+50</code></pre>
+</div>
+</div>
+<div id="b1c95beb" class="cell" data-execution_count="9">
+<div class="cell-output cell-output-stdout">
+<pre><code>35285 706</code></pre>
+</div>
+</div>
+<div id="21a6ac22" class="cell" data-execution_count="10">
+<div class="cell-output cell-output-stdout">
+<pre><code>150
+150</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="10">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">id</th>
+<th data-quarto-table-cell-role="th">catalogNumber</th>
+<th data-quarto-table-cell-role="th">name</th>
+<th data-quarto-table-cell-role="th">objectType</th>
+<th data-quarto-table-cell-role="th">orbitRegion</th>
+<th data-quarto-table-cell-role="th">launchDate</th>
+<th data-quarto-table-cell-role="th">apogeeKm</th>
+<th data-quarto-table-cell-role="th">perigeeKm</th>
+<th data-quarto-table-cell-role="th">inclinationDeg</th>
+<th data-quarto-table-cell-role="th">periodMin</th>
+<th data-quarto-table-cell-role="th">operator</th>
+<th data-quarto-table-cell-role="th">launchSite</th>
+<th data-quarto-table-cell-role="th">intlDesignator</th>
+<th data-quarto-table-cell-role="th">status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>5</td>
+<td>5</td>
+<td>VANGUARD 1</td>
+<td>inactive_satellite</td>
+<td>MEO</td>
+<td>1958-03-17</td>
+<td>3819</td>
+<td>651</td>
+<td>34.24</td>
+<td>132.58</td>
+<td>US</td>
+<td>AFETR</td>
+<td>1958-002B</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>11</td>
+<td>11</td>
+<td>VANGUARD 2</td>
+<td>inactive_satellite</td>
+<td>LEO</td>
+<td>1959-02-17</td>
+<td>2894</td>
+<td>552</td>
+<td>32.87</td>
+<td>120.94</td>
+<td>US</td>
+<td>AFETR</td>
+<td>1959-001A</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>12</td>
+<td>12</td>
+<td>VANGUARD R/B</td>
+<td>rocket_body</td>
+<td>LEO</td>
+<td>1959-02-17</td>
+<td>3283</td>
+<td>555</td>
+<td>32.91</td>
+<td>125.35</td>
+<td>US</td>
+<td>AFETR</td>
+<td>1959-001B</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>16</td>
+<td>16</td>
+<td>VANGUARD R/B</td>
+<td>rocket_body</td>
+<td>MEO</td>
+<td>1958-03-17</td>
+<td>4212</td>
+<td>654</td>
+<td>34.26</td>
+<td>137.19</td>
+<td>US</td>
+<td>AFETR</td>
+<td>1958-002A</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>20</td>
+<td>20</td>
+<td>VANGUARD 3</td>
+<td>inactive_satellite</td>
+<td>LEO</td>
+<td>1959-09-18</td>
+<td>3201</td>
+<td>509</td>
+<td>33.35</td>
+<td>123.91</td>
+<td>US</td>
+<td>AFETR</td>
+<td>1959-007A</td>
+<td>NaN</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="df5b0aa7" class="cell" data-execution_count="12">
+<div class="cell-output cell-output-stdout">
+<pre><code>35285 35285</code></pre>
+</div>
+</div>
+<p>————-end of AI assisted section———————</p>
+<div id="4341049e" class="cell" data-execution_count="9">
+<div class="cell-output cell-output-display" data-execution_count="9">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">id</th>
+<th data-quarto-table-cell-role="th">catalogNumber</th>
+<th data-quarto-table-cell-role="th">name</th>
+<th data-quarto-table-cell-role="th">objectType</th>
+<th data-quarto-table-cell-role="th">orbitRegion</th>
+<th data-quarto-table-cell-role="th">launchDate</th>
+<th data-quarto-table-cell-role="th">apogeeKm</th>
+<th data-quarto-table-cell-role="th">perigeeKm</th>
+<th data-quarto-table-cell-role="th">inclinationDeg</th>
+<th data-quarto-table-cell-role="th">periodMin</th>
+<th data-quarto-table-cell-role="th">operator</th>
+<th data-quarto-table-cell-role="th">launchSite</th>
+<th data-quarto-table-cell-role="th">intlDesignator</th>
+<th data-quarto-table-cell-role="th">status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>5</td>
+<td>5</td>
+<td>VANGUARD 1</td>
+<td>inactive_satellite</td>
+<td>MEO</td>
+<td>1958-03-17</td>
+<td>3819.0</td>
+<td>651.0</td>
+<td>34.24</td>
+<td>132.58</td>
+<td>US</td>
+<td>AFETR</td>
+<td>1958-002B</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>11</td>
+<td>11</td>
+<td>VANGUARD 2</td>
+<td>inactive_satellite</td>
+<td>LEO</td>
+<td>1959-02-17</td>
+<td>2894.0</td>
+<td>552.0</td>
+<td>32.87</td>
+<td>120.94</td>
+<td>US</td>
+<td>AFETR</td>
+<td>1959-001A</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>12</td>
+<td>12</td>
+<td>VANGUARD R/B</td>
+<td>rocket_body</td>
+<td>LEO</td>
+<td>1959-02-17</td>
+<td>3283.0</td>
+<td>555.0</td>
+<td>32.91</td>
+<td>125.35</td>
+<td>US</td>
+<td>AFETR</td>
+<td>1959-001B</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>16</td>
+<td>16</td>
+<td>VANGUARD R/B</td>
+<td>rocket_body</td>
+<td>MEO</td>
+<td>1958-03-17</td>
+<td>4212.0</td>
+<td>654.0</td>
+<td>34.26</td>
+<td>137.19</td>
+<td>US</td>
+<td>AFETR</td>
+<td>1958-002A</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>20</td>
+<td>20</td>
+<td>VANGUARD 3</td>
+<td>inactive_satellite</td>
+<td>LEO</td>
+<td>1959-09-18</td>
+<td>3201.0</td>
+<td>509.0</td>
+<td>33.35</td>
+<td>123.91</td>
+<td>US</td>
+<td>AFETR</td>
+<td>1959-007A</td>
+<td>NaN</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="7ac171b5" class="cell" data-execution_count="14">
+<div class="cell-output cell-output-display" data-execution_count="14">
+<pre><code>35</code></pre>
+</div>
+</div>
+</section>
+<section id="number-of-each-type-over-time" class="level1">
+<h1>Number of each type over time</h1>
+<div id="bca0b73b" class="cell" data-execution_count="40">
+<div class="cell-output cell-output-display" data-execution_count="40">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">id</th>
+<th data-quarto-table-cell-role="th">catalogNumber</th>
+<th data-quarto-table-cell-role="th">name</th>
+<th data-quarto-table-cell-role="th">objectType</th>
+<th data-quarto-table-cell-role="th">orbitRegion</th>
+<th data-quarto-table-cell-role="th">launchDate</th>
+<th data-quarto-table-cell-role="th">apogeeKm</th>
+<th data-quarto-table-cell-role="th">perigeeKm</th>
+<th data-quarto-table-cell-role="th">inclinationDeg</th>
+<th data-quarto-table-cell-role="th">periodMin</th>
+<th data-quarto-table-cell-role="th">operator</th>
+<th data-quarto-table-cell-role="th">launchSite</th>
+<th data-quarto-table-cell-role="th">intlDesignator</th>
+<th data-quarto-table-cell-role="th">status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>5</td>
+<td>5</td>
+<td>VANGUARD 1</td>
+<td>inactive_satellite</td>
+<td>MEO</td>
+<td>1958-03-17</td>
+<td>3819.0</td>
+<td>651.0</td>
+<td>34.24</td>
+<td>132.58</td>
+<td>US</td>
+<td>AFETR</td>
+<td>1958-002B</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>11</td>
+<td>11</td>
+<td>VANGUARD 2</td>
+<td>inactive_satellite</td>
+<td>LEO</td>
+<td>1959-02-17</td>
+<td>2894.0</td>
+<td>552.0</td>
+<td>32.87</td>
+<td>120.94</td>
+<td>US</td>
+<td>AFETR</td>
+<td>1959-001A</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>12</td>
+<td>12</td>
+<td>VANGUARD R/B</td>
+<td>rocket_body</td>
+<td>LEO</td>
+<td>1959-02-17</td>
+<td>3283.0</td>
+<td>555.0</td>
+<td>32.91</td>
+<td>125.35</td>
+<td>US</td>
+<td>AFETR</td>
+<td>1959-001B</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>16</td>
+<td>16</td>
+<td>VANGUARD R/B</td>
+<td>rocket_body</td>
+<td>MEO</td>
+<td>1958-03-17</td>
+<td>4212.0</td>
+<td>654.0</td>
+<td>34.26</td>
+<td>137.19</td>
+<td>US</td>
+<td>AFETR</td>
+<td>1958-002A</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>20</td>
+<td>20</td>
+<td>VANGUARD 3</td>
+<td>inactive_satellite</td>
+<td>LEO</td>
+<td>1959-09-18</td>
+<td>3201.0</td>
+<td>509.0</td>
+<td>33.35</td>
+<td>123.91</td>
+<td>US</td>
+<td>AFETR</td>
+<td>1959-007A</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">...</th>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">35280</th>
+<td>101522</td>
+<td>101522</td>
+<td>OBJECT A</td>
+<td>active_satellite</td>
+<td>LEO</td>
+<td>2026-11-29</td>
+<td>547.0</td>
+<td>531.0</td>
+<td>97.54</td>
+<td>95.42</td>
+<td>PRC</td>
+<td>TAISC</td>
+<td>2026-270A</td>
+<td>+</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">35281</th>
+<td>101523</td>
+<td>101523</td>
+<td>OBJECT B</td>
+<td>active_satellite</td>
+<td>LEO</td>
+<td>2026-11-29</td>
+<td>546.0</td>
+<td>532.0</td>
+<td>97.54</td>
+<td>95.42</td>
+<td>PRC</td>
+<td>TAISC</td>
+<td>2026-270B</td>
+<td>+</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">35282</th>
+<td>101524</td>
+<td>101524</td>
+<td>OBJECT C</td>
+<td>active_satellite</td>
+<td>LEO</td>
+<td>2026-11-29</td>
+<td>544.0</td>
+<td>531.0</td>
+<td>97.54</td>
+<td>95.39</td>
+<td>PRC</td>
+<td>TAISC</td>
+<td>2026-270C</td>
+<td>+</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">35283</th>
+<td>101525</td>
+<td>101525</td>
+<td>OBJECT D</td>
+<td>active_satellite</td>
+<td>LEO</td>
+<td>2026-11-29</td>
+<td>542.0</td>
+<td>531.0</td>
+<td>97.54</td>
+<td>95.37</td>
+<td>PRC</td>
+<td>TAISC</td>
+<td>2026-270D</td>
+<td>+</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">35284</th>
+<td>101526</td>
+<td>101526</td>
+<td>CZ-6C R/B</td>
+<td>rocket_body</td>
+<td>LEO</td>
+<td>2026-11-29</td>
+<td>518.0</td>
+<td>447.0</td>
+<td>97.54</td>
+<td>94.25</td>
+<td>PRC</td>
+<td>TAISC</td>
+<td>2026-270E</td>
+<td>NaN</td>
+</tr>
+</tbody>
+</table>
+
+<p>32975 rows × 14 columns</p>
+</div>
+</div>
+</div>
+<div id="a8e7f42f" class="cell" data-execution_count="41">
+<div class="cell-output cell-output-display" data-execution_count="41">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">orbitRegion</th>
+<th data-quarto-table-cell-role="th">GEO</th>
+<th data-quarto-table-cell-role="th">HEO</th>
+<th data-quarto-table-cell-role="th">LEO</th>
+<th data-quarto-table-cell-role="th">MEO</th>
+<th data-quarto-table-cell-role="th">unknown</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">launchYear</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">1958</th>
+<td>0</td>
+<td>0</td>
+<td>2</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1959</th>
+<td>0</td>
+<td>0</td>
+<td>5</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">1960</th>
+<td>0</td>
+<td>0</td>
+<td>12</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1961</th>
+<td>0</td>
+<td>0</td>
+<td>193</td>
+<td>17</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">1962</th>
+<td>0</td>
+<td>0</td>
+<td>16</td>
+<td>9</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="b428bfed" class="cell" data-execution_count="42">
+<div class="cell-output cell-output-display" data-execution_count="42">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">orbitRegion</th>
+<th data-quarto-table-cell-role="th">GEO</th>
+<th data-quarto-table-cell-role="th">HEO</th>
+<th data-quarto-table-cell-role="th">LEO</th>
+<th data-quarto-table-cell-role="th">MEO</th>
+<th data-quarto-table-cell-role="th">unknown</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">launchYear</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">1958</th>
+<td>0</td>
+<td>0</td>
+<td>2</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1959</th>
+<td>0</td>
+<td>0</td>
+<td>5</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">1960</th>
+<td>0</td>
+<td>0</td>
+<td>12</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1961</th>
+<td>0</td>
+<td>0</td>
+<td>193</td>
+<td>17</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">1962</th>
+<td>0</td>
+<td>0</td>
+<td>16</td>
+<td>9</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">...</th>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2022</th>
+<td>38</td>
+<td>10</td>
+<td>2315</td>
+<td>41</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2023</th>
+<td>31</td>
+<td>8</td>
+<td>2261</td>
+<td>36</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2024</th>
+<td>30</td>
+<td>8</td>
+<td>3103</td>
+<td>36</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2025</th>
+<td>32</td>
+<td>8</td>
+<td>4400</td>
+<td>34</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2026</th>
+<td>17</td>
+<td>3</td>
+<td>3933</td>
+<td>27</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+
+<p>69 rows × 5 columns</p>
+</div>
+</div>
+</div>
+<div id="71b5bb93" class="cell" data-execution_count="43">
+<div class="cell-output cell-output-stdout">
+<pre><code>Average of yearly LEO shares: 65.7%
+LEO share of all launches:    82.3%</code></pre>
+</div>
+</div>
+<div id="fa79aa77" class="cell" data-execution_count="44">
+<div class="cell-output cell-output-stdout">
+<pre><code>0.912282848102441
+0.9524452121342978</code></pre>
+</div>
+</div>
+<div id="175e35aa" class="cell" data-execution_count="46">
+<div class="cell-output cell-output-display" data-execution_count="46">
+<pre><code>np.int32(2026)</code></pre>
+</div>
+</div>
+<div id="3639cc74" class="cell" data-execution_count="47">
+<div class="cell-output cell-output-display" data-execution_count="47">
+<pre><code>np.int32(1958)</code></pre>
+</div>
+</div>
+<div id="0d61d3cd" class="cell" data-execution_count="48">
+<div class="cell-output cell-output-display" data-execution_count="48">
+<pre><code>array([1958, 1959, 1960, 1961, 1962, 1963, 1964, 1965, 1966, 1967, 1968,
+       1969, 1970, 1971, 1972, 1973, 1974, 1975, 1976, 1977, 1978, 1979,
+       1980, 1981, 1982, 1983, 1984, 1985, 1986, 1987, 1988, 1989, 1990,
+       1991, 1992, 1993, 1994, 1995, 1996, 1997, 1998, 1999, 2000, 2001,
+       2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012,
+       2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023,
+       2024, 2025, 2026], dtype=int32)</code></pre>
+</div>
+</div>
+<div id="35f285fb" class="cell" data-execution_count="75">
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="visualization_workbook_files/figure-html/cell-38-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="basic-line-plot-of-total" class="level1">
+<h1>Basic Line Plot of Total</h1>
+<p>The data used for these graphs come from Our World in Data, because despite only covering items up until 2025, it doesn’t include debris. Removing debris from the objects_orbit data set would prove too complicated because it relies heavily on historical knowledge of efforts by governments to descroty their satellites or stations that result in debris — some of which often went uncounted.</p>
+<div id="ac7cdf0e" class="cell" data-execution_count="51">
+<div class="cell-output cell-output-display" data-execution_count="51">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Year</th>
+<th data-quarto-table-cell-role="th">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>1958</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>1959</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>1960</td>
+<td>12</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>1961</td>
+<td>210</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>1962</td>
+<td>25</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">...</th>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">64</th>
+<td>2022</td>
+<td>2407</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">65</th>
+<td>2023</td>
+<td>2340</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">66</th>
+<td>2024</td>
+<td>3180</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">67</th>
+<td>2025</td>
+<td>4477</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">68</th>
+<td>2026</td>
+<td>3984</td>
+</tr>
+</tbody>
+</table>
+
+<p>69 rows × 2 columns</p>
+</div>
+</div>
+</div>
+<div id="d5663ea3" class="cell" data-execution_count="52">
+<div class="cell-output cell-output-display" data-execution_count="52">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Year</th>
+<th data-quarto-table-cell-role="th">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>1957</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>1958</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>1959</td>
+<td>14</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>1960</td>
+<td>20</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>1961</td>
+<td>38</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">...</th>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">64</th>
+<td>2021</td>
+<td>1814</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">65</th>
+<td>2022</td>
+<td>2479</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">66</th>
+<td>2023</td>
+<td>2903</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">67</th>
+<td>2024</td>
+<td>2849</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">68</th>
+<td>2025</td>
+<td>4510</td>
+</tr>
+</tbody>
+</table>
+
+<p>69 rows × 2 columns</p>
+</div>
+</div>
+</div>
+<div id="68fd6a82" class="cell" data-execution_count="53">
+<div class="cell-output cell-output-stdout">
+<pre><code>125.7
+7542</code></pre>
+</div>
+</div>
+<div id="b34bddf1" class="cell" data-execution_count="54">
+<div class="cell-output cell-output-stdout">
+<pre><code>1754.4
+17544</code></pre>
+</div>
+</div>
+<div id="c3c5a45d" class="cell" data-execution_count="55">
+<div class="cell-output cell-output-display" data-execution_count="55">
+<pre><code>np.float64(13.957040572792364)</code></pre>
+</div>
+</div>
+<div id="f1e18fe8" class="cell" data-execution_count="66">
+<div class="cell-output cell-output-stderr">
+<pre><code>/var/folders/v1/hryn5p353mzgt1vxf4q_fckh0000gn/T/ipykernel_94111/4189026637.py:29: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  fig8.show()</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="visualization_workbook_files/figure-html/cell-44-output-2.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="9c9e7c0b" class="cell" data-execution_count="62">
+<div class="cell-output cell-output-stderr">
+<pre><code>/var/folders/v1/hryn5p353mzgt1vxf4q_fckh0000gn/T/ipykernel_94111/1792128810.py:59: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  fig9.show()</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="visualization_workbook_files/figure-html/cell-45-output-2.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="population-shares-and-satellite-shares" class="level1">
+<h1>Population Shares and Satellite Shares</h1>
+<div id="a90fe26e" class="cell" data-execution_count="29">
+<div class="cell-output cell-output-stdout">
+<pre><code>&lt;class 'pandas.DataFrame'&gt;
+RangeIndex: 266 entries, 0 to 265
+Data columns (total 71 columns):
+ #   Column          Non-Null Count  Dtype  
+---  ------          --------------  -----  
+ 0   Country Name    266 non-null    str    
+ 1   Country Code    266 non-null    str    
+ 2   Indicator Name  266 non-null    str    
+ 3   Indicator Code  266 non-null    str    
+ 4   1960            264 non-null    float64
+ 5   1961            264 non-null    float64
+ 6   1962            264 non-null    float64
+ 7   1963            264 non-null    float64
+ 8   1964            264 non-null    float64
+ 9   1965            264 non-null    float64
+ 10  1966            264 non-null    float64
+ 11  1967            264 non-null    float64
+ 12  1968            264 non-null    float64
+ 13  1969            264 non-null    float64
+ 14  1970            264 non-null    float64
+ 15  1971            264 non-null    float64
+ 16  1972            264 non-null    float64
+ 17  1973            264 non-null    float64
+ 18  1974            264 non-null    float64
+ 19  1975            264 non-null    float64
+ 20  1976            264 non-null    float64
+ 21  1977            264 non-null    float64
+ 22  1978            264 non-null    float64
+ 23  1979            264 non-null    float64
+ 24  1980            264 non-null    float64
+ 25  1981            264 non-null    float64
+ 26  1982            264 non-null    float64
+ 27  1983            264 non-null    float64
+ 28  1984            264 non-null    float64
+ 29  1985            264 non-null    float64
+ 30  1986            264 non-null    float64
+ 31  1987            264 non-null    float64
+ 32  1988            264 non-null    float64
+ 33  1989            264 non-null    float64
+ 34  1990            265 non-null    float64
+ 35  1991            265 non-null    float64
+ 36  1992            265 non-null    float64
+ 37  1993            265 non-null    float64
+ 38  1994            265 non-null    float64
+ 39  1995            265 non-null    float64
+ 40  1996            265 non-null    float64
+ 41  1997            265 non-null    float64
+ 42  1998            265 non-null    float64
+ 43  1999            265 non-null    float64
+ 44  2000            265 non-null    float64
+ 45  2001            265 non-null    float64
+ 46  2002            265 non-null    float64
+ 47  2003            265 non-null    float64
+ 48  2004            265 non-null    float64
+ 49  2005            265 non-null    float64
+ 50  2006            265 non-null    float64
+ 51  2007            265 non-null    float64
+ 52  2008            265 non-null    float64
+ 53  2009            265 non-null    float64
+ 54  2010            265 non-null    float64
+ 55  2011            265 non-null    float64
+ 56  2012            265 non-null    float64
+ 57  2013            265 non-null    float64
+ 58  2014            265 non-null    float64
+ 59  2015            265 non-null    float64
+ 60  2016            265 non-null    float64
+ 61  2017            265 non-null    float64
+ 62  2018            265 non-null    float64
+ 63  2019            265 non-null    float64
+ 64  2020            265 non-null    float64
+ 65  2021            265 non-null    float64
+ 66  2022            265 non-null    float64
+ 67  2023            265 non-null    float64
+ 68  2024            265 non-null    float64
+ 69  2025            265 non-null    float64
+ 70  Unnamed: 70     0 non-null      float64
+dtypes: float64(67), str(4)
+memory usage: 159.0 KB</code></pre>
+</div>
+</div>
+<div id="d5ad4bbf" class="cell" data-execution_count="30">
+<div class="cell-output cell-output-display" data-execution_count="30">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Country Name</th>
+<th data-quarto-table-cell-role="th">2025</th>
+<th data-quarto-table-cell-role="th">Share</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">13</th>
+<td>Australia</td>
+<td>2.761441e+07</td>
+<td>0.331479</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">35</th>
+<td>Canada</td>
+<td>4.165165e+07</td>
+<td>0.499980</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">40</th>
+<td>China</td>
+<td>1.406585e+09</td>
+<td>16.884418</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">55</th>
+<td>Germany</td>
+<td>8.349125e+07</td>
+<td>1.002215</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">70</th>
+<td>Spain</td>
+<td>4.935514e+07</td>
+<td>0.592451</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">77</th>
+<td>France</td>
+<td>6.872034e+07</td>
+<td>0.824908</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">81</th>
+<td>United Kingdom</td>
+<td>6.948700e+07</td>
+<td>0.834111</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">109</th>
+<td>India</td>
+<td>1.463866e+09</td>
+<td>17.572005</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">116</th>
+<td>Italy</td>
+<td>5.891566e+07</td>
+<td>0.707214</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">119</th>
+<td>Japan</td>
+<td>1.233667e+08</td>
+<td>1.480874</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">144</th>
+<td>Luxembourg</td>
+<td>6.869700e+05</td>
+<td>0.008246</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">202</th>
+<td>Russia</td>
+<td>1.435133e+08</td>
+<td>1.722711</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">251</th>
+<td>United States</td>
+<td>3.417849e+08</td>
+<td>4.102730</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="e177d56d" class="cell" data-execution_count="31">
+<div class="cell-output cell-output-display" data-execution_count="31">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Country Name</th>
+<th data-quarto-table-cell-role="th">2025</th>
+<th data-quarto-table-cell-role="th">Share</th>
+<th data-quarto-table-cell-role="th">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>Australia</td>
+<td>2.761441e+07</td>
+<td>0.331479</td>
+<td>68.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>Canada</td>
+<td>4.165165e+07</td>
+<td>0.499980</td>
+<td>118.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>China</td>
+<td>1.406585e+09</td>
+<td>16.884418</td>
+<td>1759.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>Germany</td>
+<td>8.349125e+07</td>
+<td>1.002215</td>
+<td>158.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>Spain</td>
+<td>4.935514e+07</td>
+<td>0.592451</td>
+<td>86.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">5</th>
+<td>France</td>
+<td>6.872034e+07</td>
+<td>0.824908</td>
+<td>200.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">6</th>
+<td>United Kingdom</td>
+<td>6.948700e+07</td>
+<td>0.834111</td>
+<td>807.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">7</th>
+<td>India</td>
+<td>1.463866e+09</td>
+<td>17.572005</td>
+<td>163.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">8</th>
+<td>Italy</td>
+<td>5.891566e+07</td>
+<td>0.707214</td>
+<td>128.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">9</th>
+<td>Japan</td>
+<td>1.233667e+08</td>
+<td>1.480874</td>
+<td>384.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">10</th>
+<td>Luxembourg</td>
+<td>6.869700e+05</td>
+<td>0.008246</td>
+<td>109.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">11</th>
+<td>Russia</td>
+<td>1.435133e+08</td>
+<td>1.722711</td>
+<td>3914.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">12</th>
+<td>United States</td>
+<td>3.417849e+08</td>
+<td>4.102730</td>
+<td>15677.0</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="6a8cda98" class="cell" data-execution_count="32">
+<div class="cell-output cell-output-display" data-execution_count="32">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Country Name</th>
+<th data-quarto-table-cell-role="th">2025</th>
+<th data-quarto-table-cell-role="th">Share</th>
+<th data-quarto-table-cell-role="th">Total Objects</th>
+<th data-quarto-table-cell-role="th">Total Objects Share</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>Australia</td>
+<td>2.761441e+07</td>
+<td>0.331479</td>
+<td>68.0</td>
+<td>0.276120</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>Canada</td>
+<td>4.165165e+07</td>
+<td>0.499980</td>
+<td>118.0</td>
+<td>0.479149</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>China</td>
+<td>1.406585e+09</td>
+<td>16.884418</td>
+<td>1759.0</td>
+<td>7.142567</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>Germany</td>
+<td>8.349125e+07</td>
+<td>1.002215</td>
+<td>158.0</td>
+<td>0.641572</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>Spain</td>
+<td>4.935514e+07</td>
+<td>0.592451</td>
+<td>86.0</td>
+<td>0.349210</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">5</th>
+<td>France</td>
+<td>6.872034e+07</td>
+<td>0.824908</td>
+<td>200.0</td>
+<td>0.812117</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">6</th>
+<td>United Kingdom</td>
+<td>6.948700e+07</td>
+<td>0.834111</td>
+<td>807.0</td>
+<td>3.276891</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">7</th>
+<td>India</td>
+<td>1.463866e+09</td>
+<td>17.572005</td>
+<td>163.0</td>
+<td>0.661875</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">8</th>
+<td>Italy</td>
+<td>5.891566e+07</td>
+<td>0.707214</td>
+<td>128.0</td>
+<td>0.519755</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">9</th>
+<td>Japan</td>
+<td>1.233667e+08</td>
+<td>1.480874</td>
+<td>384.0</td>
+<td>1.559264</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">10</th>
+<td>Luxembourg</td>
+<td>6.869700e+05</td>
+<td>0.008246</td>
+<td>109.0</td>
+<td>0.442604</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">11</th>
+<td>Russia</td>
+<td>1.435133e+08</td>
+<td>1.722711</td>
+<td>3914.0</td>
+<td>15.893125</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">12</th>
+<td>United States</td>
+<td>3.417849e+08</td>
+<td>4.102730</td>
+<td>15677.0</td>
+<td>63.657774</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="f5434a4f" class="cell" data-execution_count="34">
+<div class="cell-output cell-output-display">
+<pre><code>Unable to display output for mime type(s): application/vnd.plotly.v1+json</code></pre>
+</div>
+</div>
+</section>
+<section id="ai-collaboration-for-javascript-visualization" class="level1">
+<h1>AI Collaboration for JavaScript Visualization</h1>
+<p>You can find the code and relevant files for this visualization in the folder titled orbit-simulation</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
