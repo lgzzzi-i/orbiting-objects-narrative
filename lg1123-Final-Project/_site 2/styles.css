@@ -1,0 +1,32 @@
+body {
+    background-color:#ffffff;
+}
+
+h1, h2, h3 {
+  color: black;
+  font-family:Georgia, 'Times New Roman', Times, serif;
+  font-size: 3rem;
+}
+
+a {
+ color: black;
+}
+
+p {
+  color: black;
+  font-family:Georgia, 'Times New Roman', Times, serif;
+  max-width: 65ch;
+  font-size: 1.25rem;
+}
+
+/* .centered {
+  text-align: center;
+}
+
+.full-width-center {
+  display: block;
+  width: 100vw; 
+  max-width: 100%;
+  margin: 0 auto;
+  height: auto; 
+} */

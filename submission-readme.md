@@ -1,3 +1,5 @@
+PLEASE NOTE: I was unable to figure out how to get my JavaScript visualization to lode within the _site/index.html file. Instead, it will work through my website: https://lgizzie.georgetown.domains/ To view the JavaScript, your browser must have WebGL enabled.
+
 My complete project folder's zipped form was over the specified 100 MB. You may find my project and data files on GitHub at https://github.com/lgzzzi-i/orbiting-objects-narrative. 
 
 Main site:
