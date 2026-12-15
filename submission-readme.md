@@ -1,0 +1,3 @@
+My zipped file was over the specified 100 MB. Therefore, I left out my data files from this submission. My complete project and data files can be accessed on GitHub at https://github.com/lgzzzi-i/orbiting-objects-narrative. 
+
+To access my data files, navigate to the lg1123-Final-Project folder. Then, navigate to the space-objects folder. Here, all csv files a relevant data files. My work for the static visualizations can be found within the visualizatino_workbook.ipynb. My work for the dynamic visualizations can be found in this workbook, too; however, the code also appears in my index.qmd file.
