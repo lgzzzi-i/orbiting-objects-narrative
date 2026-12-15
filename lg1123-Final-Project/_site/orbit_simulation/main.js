@@ -5,21 +5,11 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 const EARTH_RADIUS_KM = 6371;      // 1 unit in the scene = 1 Earth radius
 const NEW_COUNT = 1_000_000;       // new satellites added on top of today's
 const DOT_PIXELS = 1.5;            // how big each dot is drawn on screen
-const STARMIND_LENGTH_KM = 0.075;  // Starmind is about 75 m long (and 30 m tall)
+const STARLINK_BODY_KM = 0.0041;   // Starlink V2 Mini body is about 4.1 m wide
 
 const REAL_COLOR = new THREE.Color("#6FB7D6");    // sky: today's real satellites
 const NEW_COLOR = new THREE.Color("#E0B26F");     // sand: simulated new satellites
 const DEBRIS_COLOR = new THREE.Color("#DC8A9A");  // rose: inactive and debris
-
-// Starmind shells from the filing
-const STARMIND_SHELLS = [
-  { minAltKm: 550, maxAltKm: 568,  minInclDeg: 26,   maxInclDeg: 32,   count: 1 },
-  { minAltKm: 565, maxAltKm: 585,  minInclDeg: 97.7, maxInclDeg: 97.7, count: 1 },
-  { minAltKm: 686, maxAltKm: 718,  minInclDeg: 30,   maxInclDeg: 30,   count: 1 },
-  { minAltKm: 707, maxAltKm: 744,  minInclDeg: 97.2, maxInclDeg: 97.2, count: 1 },
-  { minAltKm: 946, maxAltKm: 978,  minInclDeg: 30,   maxInclDeg: 30,   count: 1 },
-  { minAltKm: 967, maxAltKm: 1002, minInclDeg: 99.4, maxInclDeg: 99.4, count: 1 }
-];
 
 // Data files are found relative to THIS file (main.js), not relative to the page.
 // That is what lets the visualization work from any page in your Quarto site.
@@ -119,19 +109,19 @@ async function start() {
   }
 
   // ---------- Load the data ----------
-  const [real, debris] = await Promise.all([
+  const [real, debris, shells] = await Promise.all([
     fetch(dataUrl("leo_active.json")).then((r) => r.json()),
-    fetch(dataUrl("leo_inactive_debris.json")).then((r) => r.json())
+    fetch(dataUrl("leo_inactive_debris.json")).then((r) => r.json()),
+    fetch(dataUrl("starlink_shells.json")).then((r) => r.json())
   ]);
 
   const REAL_COUNT = real.length;
   const DEBRIS_COUNT = debris.length;
 
   // ---------- Weighted picking of Starlink shells ----------
-    // ---------- Weighted picking of Starmind shells ----------
   const cumulative = [];
   let totalCount = 0;
-  for (const s of STARMIND_SHELLS) {
+  for (const s of shells) {
     totalCount += s.count;
     cumulative.push(totalCount);
   }
@@ -144,7 +134,7 @@ async function start() {
       if (cumulative[mid] < target) lo = mid + 1;
       else hi = mid;
     }
-    return STARMIND_SHELLS[lo];
+    return shells[lo];
   }
 
   // ---------- Build the three groups ----------
@@ -161,9 +151,8 @@ async function start() {
   const addedPositions = new Float32Array(NEW_COUNT * 3);
   for (let i = 0; i < NEW_COUNT; i++) {
     const shell = pickShell();
-    const altKm = shell.minAltKm + Math.random() * (shell.maxAltKm - shell.minAltKm);
-    const inclDeg = shell.minInclDeg + Math.random() * (shell.maxInclDeg - shell.minInclDeg);
-    place(altKm, inclDeg, addedPositions, i);
+    const altKm = shell.apogeeKm + (Math.random() - 0.5) * 10;
+    place(altKm, shell.inclinationDeg, addedPositions, i);
   }
 
   const groups = {
@@ -224,11 +213,11 @@ async function start() {
     const viewHeight = 2 * distToSurface * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     const kmPerPixel = (viewHeight / height()) * EARTH_RADIUS_KM;
     const dotKm = DOT_PIXELS * kmPerPixel;
-    const times = Number((dotKm / STARMIND_LENGTH_KM).toPrecision(2));
+    const times = Number((dotKm / STARLINK_BODY_KM).toPrecision(2));
 
     const text =
-    `Each dot is about ${Math.round(dotKm)} km wide on screen. ` +
-    `A Starmind satellite is about 75 m long, so dots are roughly ${fmt(times)}× too big.`;
+      `Each dot is about ${Math.round(dotKm)} km wide on screen. ` +
+      `A Starlink satellite body is about 4 m, so dots are roughly ${fmt(times)}× too big.`;
     if (scaleLabel.textContent !== text) scaleLabel.textContent = text;
   }
   controls.addEventListener("change", updateScale);

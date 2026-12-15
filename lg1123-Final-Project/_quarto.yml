@@ -2,7 +2,7 @@ project:
   type: website
   resources:
     - orbit_simulation/
-  output-dir: docs
+  output-dir: _site
 
 website:
   title: "Earth's Rings"
