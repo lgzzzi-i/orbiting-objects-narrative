@@ -6,8 +6,12 @@ date: 12-15-2026
 fontsize: 10.5pt
 foreground: '#E6EAF5'
 toc: false
+bibliography: references.bib
+csl: https://raw.githubusercontent.com/citation-style-language/styles/master/apa.csl
+nocite: "@*"
 format:
   html:
+    linkcolor: "#f9596f"
     css: 
         - styles.css
         - orbit_simulation/orbit-sim.css
@@ -417,11 +421,11 @@ A deeper look at the data, however, suggests otherwise.
 
 <br>
 
-<figure>
+::: {.column-body-outset-right}
+```{=html}
 {{< include orbit_simulation/orbit-sim.html >}}
-<figcaption><b>AI Collaboration JavaScript Visualization.</b></figcaption>
-</figure>
-
+```
+:::
 <br>
 
 16,567 active satellites sit in LEO at the time of this article's publication. Additionally, they are accompanied by 12,878 pieces of debris and inactive satellites. From the surface, adding a million satellites to Earth’s orbit starts to make our future reality look eerily similar to the opening scene to Andrew Stanton’s Wall-E. The dots when this model is set at its base scale, however, are 12,000 times larger than they would appear in orbit. Zoom in, and they still outsize the real Starmind satellites by a factor 1,300. 
@@ -430,17 +434,21 @@ So, the data tells us that launching one million satellites into LEO wouldn’t 
 
 The Starmind will hover 75m in length and 30m in height. Assuming they are one meter wide, one million Starmind satellites stacked tightly together would take up 2.25km $^3$ of volume.
 
-:::{.column-body}
+-----
 $$
 \begin{aligned}
 &\text{Volume of 1 Starmind} = 75 m \text{ (length)} * 30 m \text{ (height)} * 1 m \text{ (assumed width)} = 2,250 m^3 \text{volume} \newline \newline
-&\text{Volume of 1 million Startminds} = 2,250 m^2  * 1,000,000,000 = 2.25 km^3
+&\text{Volume of 1 million Starminds} = 2,250 m^2  * 1,000,000 = 2.25 km^3
 \end{aligned}
 $$
-:::
+
+
+-----
 
 The orbital range they are authorized to fly in is 3.2 × 10¹¹ km³ of space.
 
+
+-----
 $$
 \begin{aligned}
 &V = \frac{4}{3}\pi(r_{\text{outer}}^3 - r_{\text{inner}}^3)\newline\newline
@@ -450,9 +458,11 @@ $$
 \end{aligned}
 $$
 
+-----
+
 That means Starminds would take up just 0.0000000007% of their approved LEO region. This percentage is so small, that it does not matter that the Starminds 2.25km $^3$ of volume fails to consider the space necessary between them to avoid collisions. 
 
-
+-----
 $$
 \begin{aligned}
 &r_{\text{inner}} = 6,371 \text{ (Earth's mean radius)} + 160 km \text{ (LEO lower bound)} = 6,531 km\newline\newline
@@ -461,9 +471,15 @@ $$
 \end{aligned}
 $$
 
+-----
 
 For all of LEO, that percentage drops to 0.00000000017%. 
 
 While this is admittedly a very trivial calculation, researchers have tackled similar questions when examining the carrying capacity of LEO and have found that we would need to launch millions more satellites before Earth’s rings become dangerously thick. Thus, the problem with SpaceX’s one million Starminds does not depend on if it follows through on the promise or not… It represents setting a precedent.
 
 In our lifetimes, it is unlikely we will experience that drastic of an increase. Launches may not have slowed since 2016, but many factors—such as money, time, and human nature—exist to hinder that growth in the future. The threat of LEO congestion when it comes to size currently holds no relevance. Moreover, we are not the large actors who make the decisions to send intricate metal constructions to hurdle at thousands of kilometers per hour around us. Indeed, many benefit specifically from satellites daily, but still many do not.
+
+[Appendix](appendix.qmd)
+#### References 
+::: {#refs}
+:::
