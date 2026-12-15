@@ -2,13 +2,12 @@ project:
   type: website
   resources:
     - orbit_simulation/
+  output-dir: docs
 
 website:
   title: "Earth's Rings"
   navbar:
     left:
-      - href: about.qmd
-        text: About This Article
       - href: appendix.qmd
         text: Appendix
     background: '#14161B'

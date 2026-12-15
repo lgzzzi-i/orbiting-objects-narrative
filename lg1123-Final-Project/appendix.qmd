@@ -1,12 +1,28 @@
 ---
 title: "Appendix"
+format:
+  html:
+    linkcolor: "#f9596f"
+    colorlinks: true
+toc: false
 ---
 
-#### Data Sources
+### Data Sources
+[How Many Objects in Space](https://howmanyobjects.space/)<br>
+This website provides clean data pulled directly from [CelesTrak](https://celestrak.org/), a non-profit operating since 1985 that provides up-to-date information on orbital missions in publicly available records. The data used from this site was webscraped using the assistance of AI as described in the [Authorship and AI Use](#authorship-and-ai-use) section below. Specifically, the values I collected show the name, object type, origin, launch data, apogee, and inclination of all current publicly recognized objects in orbit. Included in these objects are satellites, both in active and active, rocket bodies, and various types of debris. Given that many pieces of debris are included in this dataset, I defaulted to the Our World in Data dataset for the majority of my visualizations. The specifications of object type available through this website, however, proved to be incredibly useful for informing my AI supported JavaScript visualization. All fingerprints span from 1958-2026. How Many Objects in Space updates daily, but my data is only accurate up until the most recent day on which I webscraped the site, December 7, 2026.
 
-#### Authorship and AI Use
+[Our World in Data](https://ourworldindata.org/grapher/yearly-number-of-objects-launched-into-outer-space?overlay=download-data)<br>
+Our World in Data’s “Annual number of objects launched into space” visualization provides clean data from the United Nations Office for Outer Space Affairs. Of particular note, object is defined here as a satellite, probe, lander, crewed spacecraft, or space station flight element. Furthermore, these metrics include objects launched to a variety of orbital and past-orbital ranges. All fingerprints span from 1957-2025. The data in this set was last updated on February 25, 2026. 
+
+[World Bank](https://data.worldbank.org/indicator/SP.POP.TOTL)<br>
+This is a csv dataset of population data for all countries. I then calculated each country’s share of an estimated 8,231,613,070 global population in 2025. The data reflects country population estimates at the end of 2025.
+
+#### Potential Hindrances
+Primarily, the Our World in Data dataset only spans until 2025, which leaves out important information on country specific developments in 2026. To solve this, I hope to pivot my visualizations to rely on the CelesTrak data in the future. Alternatively, Our World in Data shares that it will likely update the website linked above in February of 2027 with 2026 datapoints. Moreover, none of my object-specific datasets include military or private launches. Thus, the data presented in my narrative is under-representative of reality. This does not currently pose a threat to my narrative as a whole; however, with the increased likelihood of space militarization in the coming years, understanding the presence of international military agendas around Earth will prove vital to evaluating the importance of LEO dynamics for the average person. Lastly, there are many smaller objects in space (as highlighted by the author of How Many Objects in Space) that are simply too small to track, whether they were dislodged from their original vessel after purposeful destruction or perhaps a collision. Without the ability to keep tabs on such objects, the estimates of orbiting objects will once again be under-representative of our current reality. 
+
+### Authorship and AI Use
 I used Claude to generate my JavaScript visualization titled "What would 1 Million More Satellites in LEO Look Like?". The collaboration began by presenting Claude my detailed idea for the visualization and then Claude developed the JS code, html file, and CSS. Using my objects_orbit dataframe, which I webscraped from a reputable site, I wanted to look at all satellites currently in LEO in addition to inactive satellites and debris. Therefore, I had Claude divide me data into three different JSON files that would inform how the starlink satellites would appear when rendered. Satellites in orbit currently cluster together heavily around specific degree bands, and therefore I wanted to make sure that the Starlinks would follow that pattern. So, pulling from my dataframe, Claude calibrated the Starlink satellites to generate according to those patterns. I am satisfied with how this visualization worked out; however, one problem I encountered was that the size of the dots representing the objects will (at their smallest) still be over 1000x bigger compared to the Earth's surface than in reality. This issue is unavoidable and controlled strictly by the number of pixels on my computer screen. I acknowledge this in the article, and although it certainly supports my argument, I would have preferred it to show a true representation of the new Starlink sizes.
 
 
-#### Group Contributions
+### Group Contributions
 I completed this project individually.

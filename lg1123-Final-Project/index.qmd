@@ -12,6 +12,7 @@ nocite: "@*"
 format:
   html:
     linkcolor: "#f9596f"
+    colorlinks: true
     css: 
         - styles.css
         - orbit_simulation/orbit-sim.css
@@ -40,11 +41,11 @@ reference-location: margin
 
 ![Image courtesy of [Nasa.gov](https://www.nasa.gov/wp-content/uploads/2023/03/iss064e005209.jpg)](space-objects/earth.png)
 
-Ten years ago, I would have scoffed at the idea of a fast, affordable satellite technology advertisement coming on during a commercial break of an evening sports broadcast. Yet, even watching Thursday night hockey can’t help you escape from the growing dominance of low earth orbit exploitation. The world is entering a new era during which the night sky may metamorphose into a polluted, man-made constellation. Moreover, the media’s growing coverage of the increased privatization of space technology and specifically low earth orbit activity leaves the impression that this doomsday reality is realizable by the end of our lifetimes. Here, I’ll take a look at publically available object launch records from the United Nations Office for Outer Space Affairs and CelesTrak to question whether or not worrying about such a reality is of relevance to an average earthling like you and I. 
+As the world enters a new era of space exploration today, low earth orbit politics and infrastructure dominate international conversation. Its popular appearance in media coverage implies that a doomsday reality of weapons in orbit and a night sky polluted by man-made constellations is realizable in the near future. Yet one must also question the relevance of these developments among powerful players to the lives of average citizens when with no say in the future of such extraterrestrial endeavors. 
 
-The exploitation of the seemingly endless space above Earth’s surface has punctuated global affairs for nearly a century. In the late 1930s, Nazi Germany began developing V-2 rockets, which it intended to use as long-range ballistic missiles against the Allies during World War II. The first successful V-2 rocket launch took place in 1942, and seeing an opportunity to bolster its own military defense system, the U.S. seized the V-2 rockets from the Nazi regime at its fall in 1945. America’s decision to begin testing the limits of object flight specifically for military purposes snowballed into the famous ‘space race’ of the following three decades. On October 4, 1957, the USSR famously launched the very first object to reach Earth’s lower orbit: Sputnik 1. Hungry to reestablish its external image after the Soviet’s technological success, the U.S. funneled funding towards five satellite launches of its own. 
+The exploitation of Earth’s atmosphere and orbital regions has punctuated global affairs for nearly a century. In the late 1930s, Nazi Germany began developing V-2 rockets, which it intended to use as long-range ballistic missiles against the Allies during World War II. The first successful V-2 rocket launch took place in 1942, and seeing an opportunity to bolster its own military defense system, the U.S. seized the V-2 rockets from the Nazi regime at its fall in 1945. America’s decision to begin testing the limits of object flight specifically for military purposes snowballed into the famous ‘space race’ of the following three decades. On October 4, 1957, the USSR famously launched the very first object to reach Earth’s lower orbit: Sputnik 1. Hungry to reestablish its external image after the Soviet’s technological success, the U.S. funneled funding towards five satellite launches of its own. 
 
-From then on until 1973, the U.S. led the world in total objects launched into space, after which Russia retook the lead. Then, in 2019, SpaceX helped the U.S. regain the top spot by [launching](https://www.nytimes.com/2019/05/23/science/spacex-launch.html) 60 satellites into orbit on May 23—the first of many SpaceX constellation missions to come. 
+From then on until 1973, the U.S. led the world in total objects launched into space, after which Russia retook the lead. Then, in 2019, SpaceX helped the U.S. regain the top spot by [launching](https://www.nytimes.com/2019/05/23/science/spacex-launch.html) 60 satellites into orbit on May 23—the first of many SpaceX constellation missions to come.  
 <br>
 
 ```{python}
@@ -167,9 +168,9 @@ fig2.show()
 <br>
 <br>
 
-The term ‘object’ includes satellites, rocket bodies, probes, crewed spacecraft, landers, and space station flight elements. Around 58% of such objects currently in orbit, however, are active and inactive satellites. 89% of those satellites orbit between 160km to 2000km above Earth’s surface, also known as low earth orbit (LEO).
+Here, the term ‘object’ includes satellites, rocket bodies, probes, crewed spacecraft, landers, and space station flight elements. Around 58% of such objects currently in orbit, however, are active and inactive satellites. 89% of those satellites orbit between 160km to 2000km above Earth’s surface, also known as low earth orbit (LEO).
 
-Among all countries that have launched objects into space—either individually or through a joint project—half have launched less than seven objects. Even more jarring, the upper quartile bound stops at just 26 objects. That sums the bottom ¾ of launching nations to a total 481 objects in space. Thus, of the 24,627 active and inactive objects in space as of 2025, 98% came from the same 25 countries. Still, the distribution of launches across these 25 countries is heavily skewed: 13 of those countries account for 98% of that upper quartile.   
+Among all countries that have launched objects into space—either individually or through a joint project—half have launched less than seven objects. More jarringly, the upper quartile bound stops at just 26 objects; therefore, the bottom ¾ of launching nations sums to a total of just 481 objects in space. Of the 24,627 active and inactive objects in space as of 2025, 98% came from the same 25 countries. Still, the distribution of launches across these 25 countries is heavily skewed: 13 of that group account for 98% of its total launches.  
 
 <br>
 
@@ -237,10 +238,9 @@ fig10.show()
 <br>
 <br>
 
-In many ways, this data reflects an unfair advantage given that only a few states are on track to practically control the world’s full orbital population. It also demonstrates that launching is a game of large actors. Nations and private actions without a current foothold in the industry would likely need to launch thousands of satellites before they would gain any respectable authority in the realm. Accordingly, we should question whether or not an actor’s quantifiable presence in orbit should necessarily dictate its say on sovereignty and policy laws. One could easily argue that Earth’s relatively unquantifiable orbit belongs to us no more than distant Jupiter moon.
+This data from the United Nations Office for Outer Space Affairs reflects inequalities in the space industry, given that only a few states are on track to practically control the world’s full orbital population. It also demonstrates that launching is a game of large actors. 
 
-While not topics confined to the far future, I’ll steer us away from their arbitrariness to a more concrete discussion of orbitable representation based on population representation. 
-A monopoly of space power sounds less than ideal for you and I, but we can point fingers more accurately by comparing the United Nations Office for Outer Space Affairs 2026 report with a dataset from the World Bank.
+In this current climate, nations and private entities without a foothold in the industry would need to launch thousands of satellites before they would gain any respectable authority. Accordingly, we should question whether or not an actor’s quantifiable presence in orbit should necessarily dictate its say in sovereignty and policy laws. One could easily argue that Earth’s relatively unquantifiable orbital regions belong to us no more than a distant Jupiter moon. Yet, because it's close enough to access, nations feel the need to assert their dominance come the time when claiming off-planet territory becomes the norm. In the case of LEO congestion’s possible negative effects—such as interference with astronomy observations, increased debris, or disruptions to our digital lives—understanding the distribution space presence versus the on-planet counterpart helps to accurately distribute blame.
 
 <br>
 
@@ -372,10 +372,7 @@ fig11.show()
 <br>
 <br>
 
-Assuming a population of ~8.23B at the of 2025, India and China together make up ~35% but contribute disproportionately less at ~8% to objects currently in space. The U.S., conversely, represents just 4% of the global population but just under 64% of objects in space. Smaller nations, such as France and Canada, consistently contribute more proportionally to both realms.  
-
-The shift in launch frequency has only begun to climb in the past decade, skyrocketing to a new high as of last year. As 2026 comes to a close, we expect to see a decrease in overall launches since last January, but this year also marks a decade since the increase in global launching patterns began around 2016. 
-
+Assuming a population of ~8.23B at the of 2025, India and China together make up ~34% but contribute disproportionately less at only ~8% to objects currently in space. The U.S., conversely, represents ~64% of objects in space but just 4% of the global population. Smaller nations, such as France and Canada, consistently contribute more proportionally to both realms. Moreover, satellites specifically offer huge advantages to their proprietors, whether beaming internet back to Earth, taking scientific observational surveys, or bolstering military presence. Thus, we see that space power exists in a monopoly that benefits those on top through supporting its citizens and subsequently strengthening its international image. At the rate with which overall launching has grown in the past decade, we can only expect such inequalities to worsen.  
 
 <br>
 
@@ -383,7 +380,7 @@ The shift in launch frequency has only begun to climb in the past decade, skyroc
 
 <br>
 
-During the first segment of launching history—which I define here from 1957 until 2016—the world averaged only around 126 object launches per year. Over the past decade, that number has risen 13 fold to 1,754. In fact, without any data on 2026 launching patterns, that number likely understates our new reality. No single, direct change in economics or political patterns can fully explain this massive shift of attention towards space, but likely factors include the development of better launching technologies (sometimes even [reusable ones](https://www.space.com/31420-spacex-rocket-landing-success.html)), cheaper material costs, and the [popularization of nano satellites for commercial use](https://www.nasa.gov/technology/tech-transfer-spinoffs/how-a-nasa-team-turned-a-smartphone-into-a-satellite-business/).
+During the first segment of launching history—defined here as 1957 until 2016—the world averaged only around 126 object launches per year. Over the past decade, that number has risen 13 fold to 1,754. In fact, without any data on 2026 launching patterns, that number likely understates that growth. No single, direct change in economics or political patterns can fully explain this massive shift of attention towards space, but likely factors include the development of better launching technologies (sometimes even [reusable ones](https://www.space.com/31420-spacex-rocket-landing-success.html)), better materials engineering, and the [popularization of nano satellites for commercial use](https://www.nasa.gov/technology/tech-transfer-spinoffs/how-a-nasa-team-turned-a-smartphone-into-a-satellite-business/).
 
 <br>
 
@@ -391,7 +388,7 @@ During the first segment of launching history—which I define here from 1957 un
 
 <br>
 
-As 2026 comes to a close, we expect to see a decrease in overall launches since last January—but that doesn’t mean the world is slowing down. In fact, Low Earth Orbit (LEO) has been and remains one of the most coveted regions for space agencies and private contractors.  
+As 2026 comes to a close, we expect to see a decrease in overall launches since last January—but that does not indicate the world is slowing down. In fact, Low Earth Orbit (LEO) has been and remains one of the most coveted regions for space agencies and private contractors. 
 
 <br>
 
@@ -399,25 +396,22 @@ As 2026 comes to a close, we expect to see a decrease in overall launches since 
 
 <br>
 
-LEO orbit levels for satellites, rocket bodies, and space debris (among other objects)
-have consistently outranked objects launched to Medium Earth Orbit (MEO), Geostationary Orbit (GEO), and Highly Elliptical Orbit (HEO). On average, LEO makes up ~65.7% of total launches per year. It also quantifies a staggering 82.3% of all launches since 1957. 
+LEO orbit levels have consistently outranked objects launched to Medium Earth Orbit (MEO), Geostationary Orbit (GEO), and Highly Elliptical Orbit (HEO). On average, LEO makes up ~65.7% of total launches per year. It also quantifies a staggering 82.3% of all launches since 1957. 
 
-In early years, LEO dominance simply represented technology’s hindrance on human space activity. With so much uncertainty surrounding the concept of manned space flight itself, even after the Soviet Union’s Yuri Gagarin took his first orbital flight or NASA’s Apollo landed on the moon, governments hesitated to funnel too much funding into space developments. Private entities at the time also had far less money than the space-tech juggernauts of today, which further contributed to LEO’s dominance. Lastly, as many countries joined the space race well after the USSR, the US, Japan and France had established their leads, LEO became the more accessible option both financially and practically for those trying to break into the space industry.
+During the early years, LEO dominance simply represented technology’s hindrance on human space activity. With so much uncertainty surrounding the concept of manned space flight itself, even after the Soviet Union’s Yuri Gagarin took his first orbital flight or NASA’s Apollo landed on the moon, governments hesitated to funnel too much funding into space developments. Private entities at the time also had far less money than the space-tech juggernauts of today, which further contributed to LEO’s dominance. Lastly, as many countries joined the space race well after the USSR, the US, Japan and France had established their leads, LEO became the more accessible option both financially and practically for those trying to break into the industry.
 
-If only the patterns of early LEO launching continued today, then perhaps I’d end my argument here with a minimal warning as to the dangers of continuing to indulge in Earth’s nearest orbital ring. Alas, LEO launches have skyrocketed such that since 2019, the yearly average has jumped to 91%. As of late, that statistic looks like it will increase.
+Surprisingly, despite today’s technology supporting farther travel and more of it, LEO launches have skyrocketed since 2019. The LEO yearly average has since jumped to 91%, which looks like it will continue to increase as of late.
 
-On Nov. 15, 2026, the U.S. government’s Federal Communications Commission approved a proposal from SpaceX to launch up to one million [Starmind](https://www.spacex.com/spacexsi/starmind) satellites into LEO by 2040. 
+On Nov. 15, 2026, the U.S. government’s Federal Communications Commission approved a proposal from SpaceX to launch up to one million Starmind satellites into LEO by 2040 [@fcc2026starmind, @spacex2026starmind].
 
 <br>
 
 ![Image courtesy of [Space Flight Now](https://spaceflightnow.com/2026/11/26/fcc-green-lights-spacexs-plan-to-launch-1-million-starmind-data-center-satellites/)](space-objects/starmind.png)
 
 <br>
-The 14-page authorization report, released that same day, details the precise restrictions for all Starmind satellites—covering specifications from orbital inclination to precise communication frequencies. Among the requirements, the FCC also states that Starmind satellites will only be orbiting between 500km and 1002km above Earth’s surface in 50km spaced bands.
+The 14-page authorization report, released that same day, details the precise restrictions for all Starmind satellites—covering specifications from orbital inclination to precise communication frequencies. Among the requirements, the FCC also states that Starmind satellites will only orbit between 500km and 1002km above Earth’s surface in 50km spaced bands [@fcc2026starmind].
 
-The media has since shed a negative light on this effort, because although it represents an unprecedented step in the history of space technology, one million satellites seems like a quantity much higher than the LEO can accommodate. Headlines like ___, ___, ___ pepper coverage. 
-
-A deeper look at the data, however, suggests otherwise. 
+A deeper look at the data, however, suggests one million satellites might not create as much physical clutter as one might expect.  
 
 <br>
 
@@ -428,11 +422,11 @@ A deeper look at the data, however, suggests otherwise.
 :::
 <br>
 
-16,567 active satellites sit in LEO at the time of this article's publication. Additionally, they are accompanied by 12,878 pieces of debris and inactive satellites. From the surface, adding a million satellites to Earth’s orbit starts to make our future reality look eerily similar to the opening scene to Andrew Stanton’s Wall-E. The dots when this model is set at its base scale, however, are 12,000 times larger than they would appear in orbit. Zoom in, and they still outsize the real Starmind satellites by a factor 1,300. 
+At the time of this article's publication, 16,567 active satellites sit in LEO. Additionally, they are accompanied by 12,878 pieces of debris and inactive satellites. Adding one million satellites to Earth’s orbit starts to make our future reality look eerily similar to the opening scene to Andrew Stanton’s Wall-E. The dots when this model is set at its base scale, however, are 670 times larger than they would appear in orbit. Zoom in, and they still outsize the real Starmind satellites by a factor of 75. The visualization thus indicates that Starmind’s will not aggressively clutter LEO.
 
-So, the data tells us that launching one million satellites into LEO wouldn’t really have as grave of an effect on congestion as perhaps it has been made out to be in the past. A quick mathematical detour brings us to an even more convincing result.
+A quick mathematical detour also reinforces this result.
 
-The Starmind will hover 75m in length and 30m in height. Assuming they are one meter wide, one million Starmind satellites stacked tightly together would take up 2.25km $^3$ of volume.
+One Starmind will hover 75 m in length and 30 m in height [@spacex2026starmind]. Assuming they are each one meter wide, one million Starmind satellites stacked tightly together would take up 2.25 km3 of volume. 
 
 -----
 $$
@@ -445,7 +439,7 @@ $$
 
 -----
 
-The orbital range they are authorized to fly in is 3.2 × 10¹¹ km³ of space.
+The orbital range they are authorized to fly in is 3.2 × 10¹¹ km³ of space. 
 
 
 -----
@@ -460,7 +454,7 @@ $$
 
 -----
 
-That means Starminds would take up just 0.0000000007% of their approved LEO region. This percentage is so small, that it does not matter that the Starminds 2.25km $^3$ of volume fails to consider the space necessary between them to avoid collisions. 
+That means Starminds would take up just 0.0000000007% of their approved LEO region. 
 
 -----
 $$
@@ -475,11 +469,8 @@ $$
 
 For all of LEO, that percentage drops to 0.00000000017%. 
 
-While this is admittedly a very trivial calculation, researchers have tackled similar questions when examining the carrying capacity of LEO and have found that we would need to launch millions more satellites before Earth’s rings become dangerously thick. Thus, the problem with SpaceX’s one million Starminds does not depend on if it follows through on the promise or not… It represents setting a precedent.
+Admittedly, these calculations are quite rudimentary; they even fail to consider the space necessary between satellites to avoid collisions. The percentages of LEO and the approved LEO’s volume compared to the strict volume of the new Starminds (2.25 km3), however, are so trivial that including that space arguably would not change the conclusion. 
 
-In our lifetimes, it is unlikely we will experience that drastic of an increase. Launches may not have slowed since 2016, but many factors—such as money, time, and human nature—exist to hinder that growth in the future. The threat of LEO congestion when it comes to size currently holds no relevance. Moreover, we are not the large actors who make the decisions to send intricate metal constructions to hurdle at thousands of kilometers per hour around us. Indeed, many benefit specifically from satellites daily, but still many do not.
+Researchers who have tackled similar questions when examining the carrying capacity of LEO have comparable findings. Humans would need to launch millions more satellites before Earth’s rings become dangerously thick [@dambrosio2024carrying]. In our lifetimes, it is unlikely we will experience that drastic of an increase. Interest in space travel and infrastructure to support it may not have slowed since 2016, but many factors—such as money, time, and human nature—exist to hinder that growth in the future. Indeed, the threat of LEO congestion when it comes to pure volume currently holds no relevance, but although you and I are not the large actors making the decision to send objects to hurdle at thousands of kilometers per hour around us, our societies rely directly upon those decisions. Thus, the problem with SpaceX’s one million Starminds does not depend on if it follows through on the promise or not. It represents setting a precedent for a deeper LEO obsession that will undoubtedly exacerbate global inequalities, sour international cooperation, and isolate the actor from its people in the distant future.
 
 [Appendix](appendix.qmd)
-#### References 
-::: {#refs}
-:::
