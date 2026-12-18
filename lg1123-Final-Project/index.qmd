@@ -421,6 +421,7 @@ A deeper look at the data, however, suggests one million satellites might not cr
 ```
 :::
 <br>
+AI JavaScript Collaboration
 
 At the time of this article's publication, 16,567 active satellites sit in LEO. Additionally, they are accompanied by 12,878 pieces of debris and inactive satellites. Adding one million satellites to Earth’s orbit starts to make our future reality look eerily similar to the opening scene to Andrew Stanton’s Wall-E. The dots when this model is set at its base scale, however, are 670 times larger than they would appear in orbit. Zoom in, and they still outsize the real Starmind satellites by a factor of 75. The visualization thus indicates that Starmind’s will not aggressively clutter LEO.
 
